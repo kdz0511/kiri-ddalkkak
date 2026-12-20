@@ -372,7 +372,7 @@ window.KiriDemo = (function () {
       caption('잡음만 지우거나, 목소리·배경음을 나누거나, BGM 저작권까지 확인해요');
     },
     glam() {
-      const p = panel('딸깍이글램', '<div class="kc">' + [['얼굴 갸름', 'a'], ['눈 크게', 'b'], ['피부 보정', 'c']].map(r => '<div class="kr"><span class="km kw">' + r[0] + '</span><span class="sl" data-k="' + r[1] + '"><i></i></span></div>').join('') + '</div>' +
+      const p = panel('딸깍이뽀샵', '<div class="kc">' + [['얼굴 갸름', 'a'], ['눈 크게', 'b'], ['피부 보정', 'c']].map(r => '<div class="kr"><span class="km kw">' + r[0] + '</span><span class="sl" data-k="' + r[1] + '"><i></i></span></div>').join('') + '</div>' +
         '<div class="kr"><span class="seg"><span class="on">자연스럽게</span><span>또렷하게</span></span></div><div class="kr">' + btn('얼굴 분석 시작', 1, 'go') + '</div>');
       [['a', 1.5, 3.2, 45], ['b', 3.2, 4.6, 35], ['c', 4.6, 5.8, 55]].forEach(([k, t0, t1, v]) => K(p.q('[data-k=' + k + '] i'), [[0, { width: '0%' }], [t0, { width: '0%' }], [t1, { width: v + '%' }], [T - .5, { width: v + '%' }], [T, { width: '0%' }]]));
       const m = mon('셀카');
