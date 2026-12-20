@@ -7,7 +7,7 @@
 window.KiriDemo = (function () {
   const T = 8;                       // 한 바퀴 길이(초)
   const A = 'demo/';                 // 소리 폴더
-  let st = null, anims = [], paused = false, clicks = [], raf = 0, lastT = 0;
+  let st = null, anims = [], paused = false, clicks = [], raf = 0, lastT = 0, M = false;   // M = 휴대폰 (세로 배치)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- 그리기 도우미 ----------
@@ -58,6 +58,7 @@ window.KiriDemo = (function () {
   // 패널 (실제 딸깍이 패널처럼: 어두운 바탕, 코랄 버튼). html은 안쪽 내용
   function panel(title, html, o) {
     o = o || {};
+    if (M) o = Object.assign({}, o, { x: 3, y: 6, w: 94, h: 52 });   // 휴대폰: 위쪽 전체
     const e = box(st, o.x == null ? 1.5 : o.x, o.y == null ? 9 : o.y, o.w || 46.5, o.h || 74, 'kp',
       '<div class="kh"><span>' + title + '</span><em>' + (o.sub || '') + '</em></div><div class="kb">' + html + '</div>');
     box(st, e.style.left ? parseFloat(e.style.left) : 1.5, (o.y == null ? 9 : o.y) - 4.6, 40, 4, 'mlab', '패널: ' + title);
@@ -66,7 +67,8 @@ window.KiriDemo = (function () {
   // 프로그램 모니터
   function mon(label, o) {
     o = o || {};
-    const w = 48.5, x = 50.2, h = w * 16 / 9 * 9 / 16 * (o.tall || 1), y = (100 - h) / 2 - 1;
+    const ar = st.clientWidth / st.clientHeight || 16 / 9;          // 무대 가로/세로
+    const w = M ? 94 : 48.5, x = M ? 3 : 50.2, h = w * 9 / 16 * ar, y = M ? 64.5 : (100 - h) / 2 - 1;
     box(st, x, y - 4.6, w, 4, 'mlab', '프로그램: ' + label);
     const e = box(st, x, y, w, h, 'mn');
     return {
@@ -96,7 +98,7 @@ window.KiriDemo = (function () {
     return { el: e, body, head, eyes, mouth };
   }
   function caption(text) { box(st, 1.5, 88.5, 97, null, 'dcap', text); }
-  function toast(x, y, text, t0, t1) { const e = box(st, x, y, null, null, 'toast', text); pop(e, t0, t1); return e; }
+  function toast(x, y, text, t0, t1) { if (M) { x = 4; y = 52.5; } const e = box(st, x, y, null, null, 'toast', text); pop(e, t0, t1); return e; }
   // 진행 막대 (요소 안에 채워짐)
   function fill(el, t0, t1, label) {
     el.innerHTML = '<i></i><span>' + (label || '') + '</span>'; el.classList.add('kprog');
@@ -122,7 +124,7 @@ window.KiriDemo = (function () {
     return e;
   }
   const go = (t, xy, click) => [t, xy[0], xy[1], click ? 1 : 0];
-  const OFF = [94, 82];                                     // 화면 아래쪽 쉬는 자리
+  let OFF = [94, 82];                                     // 화면 아래쪽 쉬는 자리
   const fadeAll = () => K(st.querySelector('.fade') || box(st, 0, 0, 100, 100, 'fade'), [[0, { opacity: 1 }], [.3, { opacity: 0 }], [T - .35, { opacity: 0 }], [T, { opacity: 1 }]]);
   // 누를 때 버튼이 잠깐 눌린 모양
   const press = (el, t) => K(el, [[0, { filter: 'brightness(1)' }], [t, { filter: 'brightness(1)' }], [t + .06, { filter: 'brightness(1.35)' }], [t + .3, { filter: 'brightness(1)' }]]);
@@ -324,7 +326,7 @@ window.KiriDemo = (function () {
       const rc = p.q('[data-k=rc] span'); const th = box(rc, 0, 0, 100, 100, 'thumbk', null, 'position:absolute'); show(th, 2.1);
       box(th, 0, 0, 100, 100, '', null, 'background:#e5d6d0'); box(th, 0, 74, 100, 26, '', null, 'background:#bea69a'); box(th, 38, 30, 24, 70, '', null, 'background:#3f8a7a;border-radius:40% 40% 0 0');
       toast(4, 80, '지금 프레임을 복사했어요 · 카톡에 바로 붙여넣기', 1.7, 3.6);
-      const v2 = box(st, 50.2, 76, 48.5, null, 'mini', 'V2 · 붙여넣은 이미지 5초'); show(v2, 4.7, T - .5);
+      const v2 = box(st, m.x, m.y + m.h + 1.5, m.w, null, 'mini', 'V2 · 붙여넣은 이미지 5초'); show(v2, 4.7, T - .5);
       const f5 = p.q('[data-k=f5]'), f6 = p.q('[data-k=f6]'); press(f5, 1.5); press(f6, 4.4);
       cursor([[0, ...OFF], go(1.1, at(f5)), go(1.5, at(f5), 1), go(3.9, at(f6)), go(4.4, at(f6), 1), go(5.2, [40, 88]), [T, ...OFF]]);
       caption('F5로 지금 화면을 복사, F6으로 복사한 그림을 타임라인에');
@@ -427,6 +429,7 @@ window.KiriDemo = (function () {
   function play(id, host) {
     stop();
     if (!st) { st = document.createElement('div'); st.className = 'st'; host.appendChild(st); }
+    M = (host.clientWidth || innerWidth) < 560; st.classList.toggle('m', M); OFF = M ? [90, 97] : [94, 82];
     if (!D[id]) return;
     paused = false;                       // 새로 고르면 항상 처음부터 자동 재생
     D[id](); fadeAll();
