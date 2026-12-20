@@ -1,10 +1,12 @@
-/* 딸깍이 시리즈 사이트: 플러그인 미리보기 애니메이션
- * 타임라인 클립을 누르면 위 모니터에서 그 플러그인이 하는 일을 짧게 자동 재생 (반복)
+/* 딸깍이 시리즈 사이트: 플러그인 미리보기
+ * 타임라인 클립을 누르면 위 모니터에서 그 플러그인을 쓰는 모습을 짧게 자동 재생 (반복)
+ * 왼쪽은 실제 프리미어에서 녹화한 패널 화면, 오른쪽은 프로그램 모니터 결과 (녹화본에서 잘라 쓴 그림·영상)
  * 좌표는 전부 무대(16:9) 기준 %, 글자 크기는 cqw
  */
 window.KiriDemo = (function () {
-  const T = 7;                       // 한 바퀴 길이(초)
-  let st = null, anims = [], paused = false;
+  const T = 8;                       // 한 바퀴 길이(초)
+  const A = 'demo/';                 // 그림·영상·소리 폴더
+  let st = null, anims = [], paused = false, clicks = [], raf = 0, lastT = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- 그리기 도우미 ----------
@@ -36,258 +38,237 @@ window.KiriDemo = (function () {
     anims.push(a); return a;
   }
   const show = (e, t0, t1, d) => { d = d || .25; const f = [[0, { opacity: 0 }], [t0, { opacity: 0 }], [t0 + d, { opacity: 1 }]]; if (t1 != null) f.push([t1, { opacity: 1 }], [t1 + d, { opacity: 0 }]); return K(e, f); };
-  const pop = (e, t0, t1) => K(e, [[0, { opacity: 0, transform: 'scale(.6)' }], [t0, { opacity: 0, transform: 'scale(.6)' }], [t0 + .18, { opacity: 1, transform: 'scale(1.08)' }], [t0 + .3, { opacity: 1, transform: 'scale(1)' }]].concat(t1 != null ? [[t1, { opacity: 1, transform: 'scale(1)' }], [t1 + .2, { opacity: 0, transform: 'scale(.9)' }]] : []));
+  const pop = (e, t0, t1) => K(e, [[0, { opacity: 0, transform: 'scale(.8)' }], [t0, { opacity: 0, transform: 'scale(.8)' }], [t0 + .16, { opacity: 1, transform: 'scale(1.04)' }], [t0 + .28, { opacity: 1, transform: 'scale(1)' }]].concat(t1 != null ? [[t1, { opacity: 1, transform: 'scale(1)' }], [t1 + .2, { opacity: 0, transform: 'scale(.95)' }]] : []));
 
-  function person(p, x, y, s, shade, id) {   // x = 가운데, y = 발끝 (부모 기준 %)
-    const e = box(p, x - s / 2, null, s, null, 'ps' + (id ? ' ' + id : ''), '<i></i><b></b>', 'top:auto;bottom:' + (100 - y) + '%;--c:' + (shade || '#cfcfd4'));
-    return e;
+  // 녹화한 패널 그림. px·py = 원본 픽셀 크기. 돌려주는 at(x, y)로 그림 속 픽셀 → 무대 % 좌표
+  function pane(src, px, py, o) {
+    o = o || {};
+    const w = o.w || 47, x = o.x == null ? 1.5 : o.x, h = w * 16 / 9 * py / px, y = o.y == null ? (100 - h) / 2 : o.y;
+    const e = box(st, x, y, w, h, 'pn', '<img alt="" src="' + A + src + '.webp">');
+    return { el: e, x, y, w, h, at: (cx, cy) => [x + cx / px * w, y + cy / py * h],
+      swap(src2, t, t1) { const i = box(e, 0, 0, 100, 100, 'lay', '<img alt="" src="' + A + src2 + '.webp">'); show(i, t, t1, .15); return i; } };
   }
-  function scene(x, y, w, h) { const e = box(st, x, y, w, h, 'sc'); box(e, 8, 14, 22, 30, 'win'); box(e, 0, 78, 100, 22, 'desk'); return e; }
-  function timeline(x, y, w, h, rows) {
-    const e = box(st, x, y, w, h, 'tl'), n = rows.length, out = { el: e, rows: [] };
-    rows.forEach((r, i) => {
-      box(e, 0, i * 100 / n, 7, 100 / n, 'tlab', r);
-      out.rows.push(box(e, 8, i * 100 / n + 8 / n, 91, 100 / n - 16 / n, 'trow'));
-    });
-    return out;
+  // 프로그램 모니터 (녹화본에서 잘라낸 719×407)
+  function mon(label) {
+    const w = 48.5, x = 50.2, h = w * 16 / 9 * 407 / 719, y = (100 - h) / 2;
+    box(st, x, y - 4.6, w, 4, 'mlab', '프로그램: ' + label);
+    const e = box(st, x, y, w, h, 'mn');
+    return {
+      el: e, x, y, w, h,
+      img(src, t0, t1) { const i = box(e, 0, 0, 100, 100, 'lay', '<img alt="" src="' + A + src + '.webp">'); if (t0 != null) show(i, t0, t1, .2); return i; },
+      vid(src, t0, t1) {
+        const i = box(e, 0, 0, 100, 100, 'lay', '<video muted loop playsinline preload="auto" src="' + A + src + '.mp4"></video>');
+        const v = i.firstChild; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {});
+        if (t0 != null) show(i, t0, t1, .2); return i;
+      },
+      chip(text, t0, t1, right) { const c = box(e, right ? null : 2, 3, null, null, 'chip', text, right ? 'left:auto;right:2%' : ''); show(c, t0, t1, .2); return c; }
+    };
   }
-  function clip(row, x, w, label, color, cls) { return box(row, x, 0, w, 100, 'clp ' + (cls || ''), label ? '<span>' + label + '</span>' : '', '--c:' + (color || '#5a5f8a')); }
-  function playhead(tl, t0, t1, x0, x1) {
-    const e = box(tl.el, x0 == null ? 8 : x0, 0, null, 100, 'tph');
-    K(e, [[t0 || 0, { left: (x0 == null ? 8 : x0) + '%' }], [t1 || T, { left: (x1 == null ? 99 : x1) + '%' }]]);
-    return e;
+  function caption(text) { box(st, 1.5, 88.5, 97, null, 'dcap', text); }
+  function toast(x, y, text, t0, t1) { const e = box(st, x, y, null, null, 'toast', text); pop(e, t0, t1); return e; }
+  // 진행 막대 (패널 위에 겹침)
+  function bar(x, y, w, t0, t1, label) {
+    const b = box(st, x, y, w, 2.4, 'pbar', '<i></i><span>' + (label || '') + '</span>');
+    show(b, t0 - .1, T - .5, .15);
+    K(b.firstChild, [[0, { width: '0%' }], [t0, { width: '0%' }], [t1, { width: '100%' }]]);
+    return b;
   }
-  function panel(x, y, w, h, title) { const e = box(st, x, y, w, h, 'ui'); if (title) box(e, 0, 0, 100, null, 'uit', title, 'position:relative;left:0;top:0'); return e; }
-  function key(x, y, label, t0, t1) { const e = box(st, x, y, null, null, 'key', label); pop(e, t0, t1); return e; }
-  function typeIn(p, text, t0, t1) {   // 글자를 하나씩
-    const chars = Array.from(text), dt = (t1 - t0) / chars.length;
-    p.innerHTML = chars.map(c => '<span>' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('');
-    Array.from(p.children).forEach((c, i) => K(c, [[0, { opacity: 0 }], [t0 + i * dt, { opacity: 0 }], [t0 + i * dt + .01, { opacity: 1 }], [T - .3, { opacity: 1 }], [T - .1, { opacity: 0 }]]));
-  }
-  // 커서: [[초, x, y, 클릭?], ...]
+  // 커서: [[초, x, y, 클릭?], ...]  (클릭이면 딸깍 소리)
   function cursor(pts) {
     const e = box(st, pts[0][1], pts[0][2], null, null, 'cur', '<svg viewBox="0 0 20 28"><path d="M1 1 L1 25 L7.2 19.2 L11.6 28.6 L16 26.6 L11.7 17.6 L20 17.6 Z"/></svg>');
     const f = []; pts.forEach(p => f.push([p[0], { left: p[1] + '%', top: p[2] + '%', easing: 'cubic-bezier(.45,0,.2,1)' }]));
     K(e, f);
-    const clicks = pts.filter(p => p[3]);
-    if (clicks.length) {
+    const cl = pts.filter(p => p[3]);
+    if (cl.length) {
       const sf = [[0, { transform: 'scale(1)' }]];
-      clicks.forEach(p => sf.push([p[0], { transform: 'scale(1)' }], [p[0] + .08, { transform: 'scale(.8)' }], [p[0] + .2, { transform: 'scale(1)' }]));
+      cl.forEach(p => sf.push([p[0], { transform: 'scale(1)' }], [p[0] + .08, { transform: 'scale(.82)' }], [p[0] + .2, { transform: 'scale(1)' }]));
       K(e.firstChild, sf);
-      clicks.forEach(p => {
+      cl.forEach(p => {
+        clicks.push(p[0]);
         const r = box(st, p[1], p[2], null, null, 'rip');
         K(r, [[0, { opacity: 0, transform: 'translate(-50%,-50%) scale(.2)' }], [p[0], { opacity: 0, transform: 'translate(-50%,-50%) scale(.2)' }], [p[0] + .05, { opacity: .9, transform: 'translate(-50%,-50%) scale(.4)' }], [p[0] + .45, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.4)' }]]);
       });
     }
     return e;
   }
-  const flash = (e, t) => {   // 눌린 순간 색이 확 올라왔다 빠짐 (배경색은 그대로 둠)
-    const c = e.classList.contains('pri') ? '255,255,255' : '224,105,90', on = 'inset 0 0 0 100cqw rgba(' + c + ',.55)', off = 'inset 0 0 0 100cqw rgba(' + c + ',0)';
-    return K(e, [[0, { boxShadow: off }], [t, { boxShadow: off }], [t + .05, { boxShadow: on }], [t + .5, { boxShadow: off }]]);
-  };
+  const P = (p, cx, cy) => p.at(cx, cy);                    // 패널 속 지점
+  const go = (t, xy, click) => [t, xy[0], xy[1], click ? 1 : 0];
+  const OFF = [94, 82];                                     // 화면 아래쪽 쉬는 자리
   const fadeAll = () => K(st.querySelector('.fade') || box(st, 0, 0, 100, 100, 'fade'), [[0, { opacity: 1 }], [.3, { opacity: 0 }], [T - .35, { opacity: 0 }], [T, { opacity: 1 }]]);
 
   // ---------- 플러그인별 장면 ----------
+  const BL = [725, 320];   // 녹화본 아래 왼쪽 패널 크기
   const D = {
     search() {
-      const sc = scene(4, 5, 60, 60); person(sc, 50, 100, 26);
-      const tl = timeline(4, 70, 92, 25, ['V1', 'A1']);
-      const c = clip(tl.rows[0], 4, 40, '인터뷰.mp4', '#4b55a8', 'sel'); clip(tl.rows[1], 4, 40, '', '#2f6b47');
-      const fx = box(c, 88, 10, null, null, 'fxb', 'fx'); show(fx, 3.7, 6.5);
-      playhead(tl);
-      key(30, 12, 'Ctrl', .5, 1.5); key(40, 12, 'Space', .6, 1.5);
-      const pop1 = panel(22, 20, 40, 44); pop(pop1, 1.3, 3.5);
-      const inp = box(pop1, 6, 10, 88, 20, 'inp', '<em>⌕</em><span></span>'); typeIn(inp.lastChild, '가우시안 블러', 1.6, 2.5);
-      ['가우시안 블러', '가우시안 블러 (레거시)', '방향 블러'].forEach((t, i) => { const r = box(pop1, 6, 36 + i * 20, 88, 17, 'res', t); show(r, 2.4 + i * .08); if (!i) flash(r, 2.9); });
-      key(52, 12, 'Enter', 3.1, 3.6);
-      K(sc.querySelector('.ps'), [[0, { filter: 'blur(0px)' }], [3.6, { filter: 'blur(0px)' }], [3.9, { filter: 'blur(5px)' }], [6.6, { filter: 'blur(5px)' }], [6.9, { filter: 'blur(0px)' }]]);
-      box(st, 67, 5, 29, 60, 'side', '<b>딸깍이펙트</b><p>Ctrl + Space로 창을 열고<br>효과 이름을 치면<br>고른 클립에 바로 들어가요</p>');
+      const p = pane('search-p0', ...BL); p.swap('search-p1', 1.7, T - .6);
+      const m = mon('02'); m.img('search-m0'); m.vid('search-v', 3, T - .5);
+      cursor([[0, ...OFF], go(1.1, P(p, 362, 45)), go(1.3, P(p, 362, 45), 1), go(2.2, P(p, 121, 101)), go(2.6, P(p, 121, 101), 1), go(3.6, [78, 60]), [T, ...OFF]]);
+      toast(4, 8, 'Black &amp; White 넣었어요', 2.8, T - .8);
+      caption('효과 이름을 치고 Enter. 고른 클립에 바로 들어가요');
     },
     pad() {
-      const sc = scene(4, 5, 58, 62); const ps = person(sc, 50, 100, 26);
-      const p = panel(66, 5, 30, 62, '딸깍이패드');
-      const names = ['줌 인', '흔들기', '페이드', '조정 레이어', '이징', '쇼츠 가이드'], b = [];
-      names.forEach((n, i) => b.push(box(p, 6 + (i % 2) * 46, 22 + (i / 2 | 0) * 25, 42, 20, 'btn', n)));
-      cursor([[0, 40, 90], [.9, 74, 34, 1], [2.6, 74, 34], [3.2, 87, 34, 1], [4.6, 87, 34], [5.2, 87, 66, 1], [6.6, 87, 66], [7, 40, 90]]);
-      flash(b[0], .95); flash(b[1], 3.25); flash(b[5], 5.25);
-      K(ps, [[0, { transform: 'scale(1)' }], [1, { transform: 'scale(1)', easing: 'cubic-bezier(.2,.8,.2,1)' }], [2, { transform: 'scale(1.45)' }], [3.3, { transform: 'scale(1.45)' }], [3.4, { transform: 'scale(1.45) translateX(-4%)' }], [3.5, { transform: 'scale(1.45) translateX(4%)' }], [3.6, { transform: 'scale(1.45) translateX(-3%)' }], [3.7, { transform: 'scale(1.45) translateX(3%)' }], [3.8, { transform: 'scale(1.45) translateX(-1%)' }], [3.9, { transform: 'scale(1.45)' }], [6.6, { transform: 'scale(1.45)' }], [6.9, { transform: 'scale(1)' }]]);
-      ps.style.transformOrigin = '50% 70%';
-      const g = box(sc, 36, 4, 28, 92, 'guide'); show(g, 5.35, 6.6);
-      const tl = timeline(4, 72, 92, 23, ['V1']); clip(tl.rows[0], 4, 50, '캠.mp4', '#6e4fa8'); playhead(tl);
+      const p = pane('pad-p', 734, 65, { y: 46 });
+      box(st, 1.5, 40.5, 30, 4, 'mlab', '딸깍이패드');
+      const m = mon('02 (쇼츠)'); m.img('pad-m0'); m.img('pad-m1', 2.6, T - .5);
+      cursor([[0, ...OFF], go(1.6, P(p, 450, 47)), go(2.1, P(p, 555, 47)), go(2.35, P(p, 555, 47), 1), go(3.4, [40, 70]), [T, ...OFF]]);
+      toast(4, 14, '쇼츠 화면 가이드를 올렸어요', 2.7, T - .8);
+      caption('이징 곡선, 쇼츠 가이드, 조정 레이어까지 버튼 한 번');
     },
     emote() {
-      const sc = scene(4, 5, 58, 62); person(sc, 50, 100, 26);
-      const p = panel(66, 5, 30, 62, '딸깍이모지');
-      const items = ['ㅋㅋㅋ', '😂', '❤️', '!!', '👍', '?'];
-      items.forEach((n, i) => box(p, 6 + (i % 3) * 30, 22 + (i / 3 | 0) * 30, 27, 25, 'stk', n));
-      const tl = timeline(4, 72, 92, 23, ['V2', 'V1']); clip(tl.rows[1], 4, 60, '캠.mp4', '#a8601f'); playhead(tl);
-      const d1 = box(st, 72, 24, null, null, 'drag', 'ㅋㅋㅋ'), d2 = box(st, 81.5, 24, null, null, 'drag', '😂');
-      K(d1, [[0, { left: '72%', top: '24%', opacity: 0, transform: 'scale(1)' }], [.8, { opacity: 0 }], [.9, { left: '72%', top: '24%', opacity: 1 }], [1.9, { left: '18%', top: '16%', transform: 'scale(1)', easing: 'cubic-bezier(.45,0,.2,1)' }], [2.05, { transform: 'scale(2.1)' }], [2.2, { transform: 'scale(1.8)' }], [6.6, { left: '18%', top: '16%', opacity: 1, transform: 'scale(1.8)' }], [6.9, { opacity: 0 }]]);
-      K(d2, [[0, { left: '81.5%', top: '24%', opacity: 0, transform: 'scale(1)' }], [3.1, { opacity: 0 }], [3.2, { left: '81.5%', top: '24%', opacity: 1 }], [4.2, { left: '44%', top: '36%', transform: 'scale(1)', easing: 'cubic-bezier(.45,0,.2,1)' }], [4.35, { transform: 'scale(2.4)' }], [4.5, { transform: 'scale(2)' }], [6.6, { left: '44%', top: '36%', opacity: 1, transform: 'scale(2)' }], [6.9, { opacity: 0 }]]);
-      cursor([[0, 50, 90], [.8, 74, 27, 1], [1.9, 20, 19], [2.9, 20, 19], [3.1, 83.5, 27, 1], [4.2, 46, 39], [6.6, 46, 39], [7, 50, 90]]);
-      const c1 = clip(tl.rows[0], 8, 14, 'ㅋㅋㅋ', '#c27a2c'), c2 = clip(tl.rows[0], 30, 14, '😂', '#c27a2c');
-      pop(c1, 2.1, 6.6); pop(c2, 4.4, 6.6);
+      const p = pane('emote-p', 744, 296);
+      const m = mon('01'); m.img('emote-m0'); m.vid('emote-v', 2.9, T - .5);
+      cursor([[0, ...OFF], go(1, P(p, 180, 101)), go(1.6, P(p, 260, 101)), go(2.2, P(p, 341, 101)), go(2.45, P(p, 341, 101), 1), go(3.4, [40, 80]), [T, ...OFF]]);
+      caption('이모지에 올려서 보고, 누르면 재생헤드 위치에 바로 들어가요');
     },
     caption() {
-      const sc = scene(4, 5, 58, 62); person(sc, 50, 100, 26);
-      const cap = box(sc, 0, 76, 100, null, 'scap');
-      const lines = ['오늘 방송 시작합니다', '공지 먼저 하고요', '바로 가볼게요'];
-      const p = panel(66, 5, 30, 62, '딸깍이자막');
-      const go = box(p, 8, 26, 84, 18, 'btn pri', '받아쓰기'); flash(go, 1);
-      const bar = box(p, 8, 56, 84, 8, 'bar'), fill = box(bar, 0, 0, 0, 100, 'barf');
-      K(fill, [[0, { width: '0%' }], [1.1, { width: '0%' }], [2.5, { width: '100%' }], [6.6, { width: '100%' }], [6.9, { width: '0%' }]]);
-      const lab = box(p, 8, 68, 84, null, 'small', '받아쓰는 중'); show(lab, 1.1, 2.5);
-      const lab2 = box(p, 8, 68, 84, null, 'small ok', '자막 3개 만들었어요'); show(lab2, 2.6, 6.6);
-      cursor([[0, 50, 90], [.9, 80, 27, 1], [2, 80, 27], [2.6, 92, 92], [7, 50, 90]]);
-      const tl = timeline(4, 72, 92, 23, ['V2', 'A1']);
-      const segs = [[6, 26], [36, 22], [64, 28]];
-      segs.forEach(([x, w], i) => {
-        const a = clip(tl.rows[1], x, w, '', '#2f6b47', 'wav');
-        const c = clip(tl.rows[0], x, w, lines[i], '#7d6a3f'); pop(c, 2.6 + i * .15, 6.6);
-        const t0 = 3.1 + i * 1.15, l = box(cap, 0, 0, 100, null, 'capl', lines[i], 'position:absolute;top:0'); show(l, t0, t0 + 1.05, .05);
+      const p = pane('caption-p', 725, 244);
+      const m = mon('인터뷰'); m.img('mosaic-m0');
+      bar(p.at(21, 0)[0], p.y + p.h + 2, p.w * .94, 1.9, 3.3, '받아쓰는 중');
+      [['오늘 소개할 건 딸깍이자막이에요', 3.5, 4.9], ['받아쓰기부터 자막 배치까지', 4.9, 6.3], ['버튼 하나면 끝나요', 6.3, T - .5]].forEach(([s, a, b]) => {
+        const t = box(m.el, 0, 80, 100, null, 'sub', '<span>' + s + '</span>'); show(t, a, b, .12);
       });
-      playhead(tl, 3.1, 6.6, 12, 99);
+      cursor([[0, ...OFF], go(1.2, P(p, 362, 216)), go(1.5, P(p, 362, 216), 1), go(2.5, [30, 90]), [T, ...OFF]]);
+      caption('말소리를 받아써서 자막 클립으로 줄줄이 넣어줘요');
     },
     talk() {
-      const p = panel(4, 8, 44, 84, '대본');
-      const script = [['A', '오늘 뭐 먹음?'], ['B', '마라탕'], ['A', '또?'], ['B', 'ㅇㅇ 또']];
-      script.forEach((s, i) => box(p, 8, 20 + i * 13, 84, null, 'line', '<b>' + s[0] + '</b> ' + s[1]));
-      const mk = box(p, 8, 78, 84, 13, 'btn pri', '영상 만들기'); flash(mk, 1);
-      cursor([[0, 30, 95], [.9, 26, 82, 1], [2, 26, 82], [2.6, 40, 97], [7, 30, 95]]);
-      const ph = box(st, 60, 4, 22, 92, 'phone'); box(ph, 0, 0, 100, 11, 'phh', '친구');
-      script.forEach((s, i) => { const b = box(ph, s[0] === 'B' ? 32 : 6, 16 + i * 15, 62, null, 'bub ' + (s[0] === 'B' ? 'me' : ''), s[1]); pop(b, 1.5 + i * .9, 6.6); });
-      const tl = box(st, 86, 30, 10, 40, 'side', '<b>9:16</b><p>대화가 한 줄씩<br>올라와요</p>');
+      const p = pane('talk-p', ...BL);
+      const m = mon('02 (쇼츠)'); m.img('pad-m0'); m.vid('talk-v', 2, T - .5);
+      cursor([[0, ...OFF], go(1.2, P(p, 30, 304)), go(1.5, P(p, 30, 304), 1), go(2.4, [40, 85]), [T, ...OFF]]);
+      toast(4, 10, '대본을 대화 영상으로 넣었어요', 2.2, T - .8);
+      caption('"이름: 할 말" 대본만 쓰면 메신저 대화 화면 영상이 돼요');
     },
     track() {
-      const sc = scene(4, 5, 60, 62);
-      const path = [[0, 14, 62], [1.2, 30, 40], [2.4, 52, 58], [3.6, 70, 32], [4.8, 84, 54], [6, 60, 70], [7, 14, 62]];
-      const ball = box(sc, 14, 62, 9, null, 'ball');
-      K(ball, path.map(p => [p[0], { left: (p[1] - 4.5) + '%', top: (p[2] - 8) + '%', easing: 'ease-in-out' }]));
-      const tag = box(sc, 14, 62, null, null, 'tag', '여기 따라가요');
-      K(tag, path.map(p => [p[0], { left: (p[1] + 4) + '%', top: (p[2] - 22) + '%', easing: 'ease-in-out' }]));
-      show(tag, 1.25, 6.7);
-      const dot = box(sc, 14, 62, null, null, 'dot');
-      K(dot, path.map(p => [p[0], { left: p[1] + '%', top: p[2] + '%', easing: 'ease-in-out' }]));
-      show(dot, 1.05, 6.7, .1);
-      // 커서는 공을 잡는 순간만
-      cursor([[0, 40, 90], [1, 4 + 60 * .272, 5 + 62 * .45, 1], [1.4, 4 + 60 * .3, 5 + 62 * .42], [2.2, 50, 92], [7, 40, 90]]);
-      const tl = timeline(4, 72, 92, 23, ['위치']);
-      for (let i = 0; i < 9; i++) { const d = box(tl.rows[0], 6 + i * 10, 18, null, null, 'kf'); show(d, 1.4 + i * .55, 6.7, .08); }
-      playhead(tl, 1.2, 6.6, 12, 96);
-      box(st, 67, 5, 29, 62, 'side', '<b>딸깍이트래킹</b><p>점 하나 찍으면<br>움직이는 걸 따라가면서<br>위치 키프레임을 찍어줘요</p>');
+      const p = pane('track-p0', ...BL); p.swap('track-p1', 3.2, T - .6);
+      const m = mon('01'); m.img('track-m0'); m.vid('track-v', 3.6, T - .5);
+      cursor([[0, ...OFF], go(1, P(p, 362, 166)), go(1.25, P(p, 362, 166), 1), go(1.9, P(p, 146, 246)), go(2.15, P(p, 146, 246), 1), go(2.7, P(p, 192, 306)), go(2.95, P(p, 192, 306), 1), go(3.8, [40, 85]), [T, ...OFF]]);
+      caption('따라갈 곳을 한 번 누르면, 위에 올린 스티커가 계속 따라가요');
     },
     cut() {
-      const tl = box(st, 6, 22, 88, 34, 'tl big');
-      const row = box(tl, 2, 18, 96, 64, 'flex');
-      const parts = [['s', 22], ['q', 12], ['s', 26], ['q', 14], ['s', 26]];
-      let qi = 0;
-      parts.forEach(([k, w]) => {
-        const seg = document.createElement('div'); seg.className = 'seg ' + k; seg.style.width = w + '%'; row.appendChild(seg);
-        const n = Math.round(w * 1.1);
-        for (let i = 0; i < n; i++) { const b = document.createElement('i'); b.style.height = (k === 's' ? 20 + Math.abs(Math.sin(i * 1.7 + w) * Math.cos(i * .6)) * 70 : 6 + (i % 3) * 2) + '%'; seg.appendChild(b); }
-        if (k === 'q') {
-          const ov = document.createElement('div'); ov.className = 'qov'; ov.textContent = '말 없음'; seg.appendChild(ov);
-          show(ov, 1 + qi * .25, 2.7, .2);
-          K(seg, [[0, { width: w + '%' }], [2.7, { width: w + '%', easing: 'cubic-bezier(.6,0,.2,1)' }], [3.4, { width: '0%' }], [6.6, { width: '0%' }], [6.9, { width: w + '%' }]]);
-          qi++;
-        }
+      const p = pane('cut-p', 725, 216);
+      const m = mon('시퀀스 01'); m.el.classList.add('tlm');
+      // 실제 프리미어 타임라인처럼: V1 영상 + A1 소리, 빨간 무음 구간이 빠지면서 붙음
+      const segs = [[0, 18], [24, 16], [46, 13], [64, 20], [89, 11]], gaps = [[18, 6], [40, 6], [59, 5], [84, 5]];
+      const tl = box(m.el, 3, 30, 94, 40, 'tlx');
+      box(tl, 0, 0, 7, 46, 'tlab', 'V1'); box(tl, 0, 54, 7, 46, 'tlab', 'A1');
+      let shift = 0;
+      segs.forEach(([x, w], i) => {
+        const v = box(tl, 8 + x * .92, 2, w * .92, 42, 'tv'), a = box(tl, 8 + x * .92, 56, w * .92, 42, 'ta');
+        [v, a].forEach(e => K(e, [[0, { transform: 'translateX(0)' }], [4.2, { transform: 'translateX(0)' }], [5, { transform: 'translateX(-' + (shift / w * 100).toFixed(1) + '%)', easing: 'cubic-bezier(.3,0,.2,1)' }]]));
+        if (i < gaps.length) shift += gaps[i][1] * 1;
       });
-      const btn = box(st, 6, 64, 22, 12, 'btn pri', '컷 편집 시작'); flash(btn, .7);
-      cursor([[0, 40, 92], [.6, 16, 70, 1], [1.4, 16, 70], [2, 40, 92], [7, 40, 92]]);
-      const res = box(st, 34, 65, 40, null, 'big', '<b>−4.2초</b> 말 없는 구간 2개 잘랐어요'); show(res, 3.4, 6.6);
-      box(st, 6, 8, 60, null, 'hd', '딸깍이컷');
+      gaps.forEach(([x, w]) => { const g = box(tl, 8 + x * .92, 0, w * .92, 100, 'gap'); K(g, [[0, { opacity: 0 }], [2.4, { opacity: 0 }], [2.8, { opacity: 1 }], [4.2, { opacity: 1 }], [4.6, { opacity: 0 }]]); });
+      bar(p.at(21, 0)[0], p.y + p.h + 2, p.w * .94, 1.8, 2.7, '무음 찾는 중');
+      m.chip('무음 4곳 · 5.6초 줄였어요', 5, T - .5);
+      cursor([[0, ...OFF], go(1.2, P(p, 362, 183)), go(1.45, P(p, 362, 183), 1), go(2.4, [40, 85]), [T, ...OFF]]);
+      caption('말 없는 구간을 찾아서 잘라내고 앞뒤를 붙여줘요');
     },
     shorts() {
-      const sc = scene(4, 12, 58, 72); person(sc, 28, 100, 22, '#cfcfd4', 'pa'); person(sc, 72, 100, 22, '#b9b0c8', 'pb');
-      const cropW = 72 * 9 / 16 * 9 / 16 / 58 * 100;   // 장면 폭 대비 %
-      const cr = box(sc, 28 - cropW / 2, 0, cropW, 100, 'crop');
-      K(cr, [[0, { left: (28 - cropW / 2) + '%' }], [2.6, { left: (28 - cropW / 2) + '%', easing: 'cubic-bezier(.45,0,.2,1)' }], [3.6, { left: (72 - cropW / 2) + '%' }], [6.4, { left: (72 - cropW / 2) + '%', easing: 'cubic-bezier(.45,0,.2,1)' }], [7, { left: (28 - cropW / 2) + '%' }]]);
-      box(st, 4, 4, 58, null, 'small', '얼굴을 따라가며 세로로 자르는 중');
-      const ph = box(st, 70, 4, 22, 92, 'phone sh');
-      box(ph, 0, 0, 100, 18, 'tmp top', '채널 이름');
-      const inner = box(ph, 0, 18, 100, 64, 'phin');
-      const a = person(inner, 50, 100, 70), b = person(inner, 50, 100, 70, '#b9b0c8');
-      K(a, [[0, { opacity: 1 }], [3.1, { opacity: 1 }], [3.2, { opacity: 0 }], [6.7, { opacity: 0 }], [6.8, { opacity: 1 }]]);
-      K(b, [[0, { opacity: 0 }], [3.1, { opacity: 0 }], [3.2, { opacity: 1 }], [6.7, { opacity: 1 }], [6.8, { opacity: 0 }]]);
-      box(ph, 0, 82, 100, 18, 'tmp bot', '구독 · 좋아요');
-      box(st, 64, 44, 5, null, 'arrow', '<svg viewBox="0 0 20 12"><path d="M0 6h16M11 1l5 5-5 5"/></svg>');
+      const p = pane('shorts-p0', ...BL); p.swap('shorts-p1', 3.6, T - .6);
+      const m = mon('02'); m.img('shorts-m0'); m.vid('shorts-v', 3.8, T - .5);
+      bar(p.at(10, 0)[0], p.y + p.h + 2, p.w * .97, 1.5, 2.8, '분석 중');
+      cursor([[0, ...OFF], go(1, P(p, 152, 264)), go(1.25, P(p, 152, 264), 1), go(2.9, P(p, 503, 264)), go(3.2, P(p, 503, 264), 1), go(4, [40, 88]), [T, ...OFF]]);
+      caption('가로 영상을 쇼츠 세로 시퀀스로. 쇼츠 틀(MOGRT)까지 씌워줘요');
     },
     faceblur() {
-      const sc = scene(4, 5, 60, 62);
-      const xs = [24, 50, 76], ps = xs.map((x, i) => person(sc, x, 100, 18, i === 1 ? '#cfcfd4' : '#a9adb6'));
-      xs.forEach((x, i) => {
-        const f = box(sc, x - 5, 66, 10, null, 'face' + (i === 1 ? ' main' : '')); show(f, .7 + i * .15, 6.6, .15);
-        if (i === 1) { const t = box(sc, x - 3.6, 56, null, null, 'tagm', '주인공'); pop(t, 1.6, 6.6); }
-        else {
-          const m = box(sc, x - 4, 67.7, 8, null, 'mos');
-          for (let k = 0; k < 16; k++) { const q = document.createElement('i'); q.style.background = ['#8d9099', '#a4a7af', '#7a7d86', '#b3b6bd'][(k * 5 + (k >> 2) * 3 + i) % 4]; m.appendChild(q); }
-          show(m, 2.4 + (i ? .15 : 0), 6.6, .2);
-        }
-      });
-      const p = panel(67, 5, 29, 62, '딸깍이모자이크');
-      box(p, 8, 24, 84, null, 'line', '<b>●</b> 얼굴 찾기');
-      box(p, 8, 38, 84, null, 'line', '<b>●</b> 주인공 고르기');
-      box(p, 8, 52, 84, null, 'line', '<b>●</b> 나머지 모자이크');
-      cursor([[0, 40, 92], [1.3, 35, 51, 1], [2, 35, 51], [2.6, 40, 92], [7, 40, 92]]);
-      const tl = timeline(4, 72, 92, 23, ['V1']); clip(tl.rows[0], 4, 60, '거리 촬영.mp4', '#8f4f9a'); playhead(tl);
+      const p = pane('mosaic-p0', ...BL); p.swap('mosaic-p1', 3.2, T - .6);
+      const m = mon('04'); m.img('mosaic-m0'); m.vid('mosaic-v', 3.3, T - .5);
+      bar(p.at(10, 0)[0], p.y + p.h + 2, p.w * .97, 1.6, 3.1, '얼굴 찾는 중');
+      cursor([[0, ...OFF], go(1.1, P(p, 365, 293)), go(1.35, P(p, 365, 293), 1), go(2.3, [40, 88]), [T, ...OFF]]);
+      caption('얼굴을 찾아서 모자이크. 주인공 박스를 그리면 그 사람만 빼줘요');
     },
     deflicker() {
-      const sc = scene(4, 5, 60, 62); person(sc, 50, 100, 26);
-      const fl = box(sc, 0, 0, 100, 100, 'flick'), band = box(sc, 0, -30, 100, 26, 'band');
-      const ff = [[0, { opacity: 0 }]]; for (let t = .1; t < 3.4; t += .22) ff.push([t, { opacity: .35 }], [t + .08, { opacity: 0 }]); ff.push([6.9, { opacity: 0 }]);
-      K(fl, ff);
-      const bf = []; for (let i = 0; i < 4; i++) bf.push([i * .85, { top: '-30%', opacity: 1 }], [i * .85 + .84, { top: '104%', opacity: 1 }]); bf.push([3.41, { top: '-30%', opacity: 0 }], [6.9, { top: '-30%', opacity: 0 }]);
-      K(band, bf);
-      const p = panel(67, 5, 29, 62, '밝기');
-      const g = box(p, 6, 22, 88, 40, 'graph', '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline class="spk" points="' + Array.from({ length: 26 }, (_, i) => (i * 4) + ',' + (i % 2 ? 6 + (i * 7 % 9) : 30 - (i * 5 % 8))).join(' ') + '"/><polyline class="flat" points="0,20 100,20"/></svg>');
-      K(g.querySelector('.spk'), [[0, { opacity: 1 }], [3.4, { opacity: 1 }], [3.6, { opacity: 0 }], [6.7, { opacity: 0 }], [6.9, { opacity: 1 }]]);
-      K(g.querySelector('.flat'), [[0, { opacity: 0 }], [3.4, { opacity: 0 }], [3.6, { opacity: 1 }], [6.7, { opacity: 1 }], [6.9, { opacity: 0 }]]);
-      const b = box(p, 8, 70, 84, 16, 'btn pri', '보정'); flash(b, 3.3);
-      cursor([[0, 40, 92], [2.6, 80, 55], [3.25, 80, 55, 1], [4, 80, 55], [4.6, 40, 92], [7, 40, 92]]);
-      const tl = timeline(4, 72, 92, 23, ['V1']); clip(tl.rows[0], 4, 56, '실내.mp4', '#3f6b2f'); playhead(tl);
+      const p = pane('deflicker-p', ...BL);
+      const cover = box(st, ...p.at(8, 200), p.w * .975, p.h * .37, 'cover');
+      K(cover, [[0, { clipPath: 'inset(0 0 0 0)' }], [1.8, { clipPath: 'inset(0 0 0 0)' }], [3, { clipPath: 'inset(0 0 0 100%)' }]]);
+      const m = mon('05 깜빡임'); m.vid('deflicker-v0'); m.vid('deflicker-v1', 3.2, T - .5);
+      m.chip('보정 전', 0, 3, true); m.chip('보정 후', 3.3, T - .6, true);
+      cursor([[0, ...OFF], go(1.1, P(p, 359, 177)), go(1.35, P(p, 359, 177), 1), go(2.3, [40, 88]), [T, ...OFF]]);
+      caption('형광등·LED 깜빡임과 줄무늬를 분석해서 효과로 눌러줘요');
     },
     grab() {
-      const p = panel(14, 8, 72, 40, '딸깍이링크');
-      ['유튜브', '치지직', '숲'].forEach((n, i) => box(p, 6 + i * 13, 22, 11, null, 'chip', n));
-      const inp = box(p, 6, 44, 64, 24, 'inp', '<span></span>'); typeIn(inp.firstChild, 'youtu.be/kiri-live', .5, 1.6);
-      const go = box(p, 73, 44, 21, 24, 'btn pri', '받기'); flash(go, 2);
-      const bar = box(p, 6, 78, 88, 8, 'bar'), fill = box(bar, 0, 0, 0, 100, 'barf');
-      K(fill, [[0, { width: '0%' }], [2.1, { width: '0%' }], [3.6, { width: '100%' }], [6.6, { width: '100%' }], [6.9, { width: '0%' }]]);
-      cursor([[0, 50, 95], [1.7, 82, 60], [1.95, 82, 60, 1], [2.6, 82, 60], [3.2, 60, 95], [7, 50, 95]]);
-      const tl = timeline(4, 58, 92, 36, ['V1', 'A1']);
-      const c = clip(tl.rows[0], 30, 34, 'kiri-live.mp4', '#24676a'), a = clip(tl.rows[1], 30, 34, '', '#2f6b47', 'wav');
-      K(c, [[0, { opacity: 0, transform: 'translateY(-160%)' }], [3.7, { opacity: 0, transform: 'translateY(-160%)' }], [3.8, { opacity: 1 }], [4.2, { transform: 'translateY(0)', easing: 'cubic-bezier(.3,1.4,.5,1)' }], [6.6, { opacity: 1, transform: 'translateY(0)' }], [6.9, { opacity: 0 }]]);
-      show(a, 4.2, 6.6);
+      const p = pane('grab-p', 725, 226);
+      const m = mon('02'); box(m.el, 0, 44, 100, null, 'empty', '클립 없음'); m.img('shorts-m0', 3.7, T - .5);
+      bar(p.at(10, 0)[0], p.y + p.h + 2, p.w * .97, 1.7, 3.5, '받는 중');
+      cursor([[0, ...OFF], go(1.1, P(p, 670, 30)), go(1.35, P(p, 670, 30), 1), go(2.2, [40, 88]), [T, ...OFF]]);
+      toast(4, 12, '재생헤드 위치에 넣었어요', 3.8, T - .8);
+      caption('링크를 붙여넣고 가져오기. 받은 영상이 타임라인에 바로 들어가요');
     },
     paste() {
-      const sc = scene(4, 5, 58, 62); person(sc, 50, 100, 26);
-      const t1 = box(st, 66, 8, 30, null, 'toast', '이미지를 복사했어요'); pop(t1, .3, 1.5);
-      key(70, 24, 'F6', 1.4, 2.1);
-      const img = box(sc, 60, 10, 30, 42, 'pic', '<i></i><b></b>'); pop(img, 1.7, 6.6);
-      const tl = timeline(4, 72, 92, 23, ['V2', 'V1']); clip(tl.rows[1], 4, 60, '캠.mp4', '#2f53a3');
-      const c = clip(tl.rows[0], 28, 16, '복사한 이미지', '#3b67c0'); pop(c, 1.8, 6.6);
-      playhead(tl);
-      key(70, 44, 'F5', 3.6, 4.3);
-      const fl = box(sc, 0, 0, 100, 100, 'shot'); K(fl, [[0, { opacity: 0 }], [3.75, { opacity: 0 }], [3.8, { opacity: .7 }], [4.2, { opacity: 0 }]]);
-      const t2 = box(st, 66, 8, 30, null, 'toast', '지금 프레임을 복사했어요'); pop(t2, 4, 6.4);
+      const p = pane('paste-p', ...BL);
+      const m = mon('02'); m.img('paste-m0');
+      const fl = box(m.el, 0, 0, 100, 100, 'shot'); K(fl, [[0, { opacity: 0 }], [1.55, { opacity: 0 }], [1.6, { opacity: .7 }], [2, { opacity: 0 }]]);
+      toast(52, 79, '지금 프레임을 복사했어요 · 카톡에 바로 붙여넣기', 1.7, 3.6);
+      const th = box(st, m.x + m.w * .3, m.y + m.h * .3, m.w * .4, m.h * .4, 'thumb', '<img alt="" src="' + A + 'paste-m0.webp">');
+      const dst = p.at(180, 200);
+      K(th, [[0, { opacity: 0 }], [4.1, { opacity: 0, left: (m.x + m.w * .3) + '%', top: (m.y + m.h * .3) + '%', width: m.w * .4 + '%', height: m.h * .4 + '%' }], [4.25, { opacity: 1 }], [5, { left: '62%', top: '74%', width: '14%', height: '7.9%', easing: 'cubic-bezier(.5,0,.2,1)' }], [T - .6, { opacity: 1, left: '62%', top: '74%' }], [T - .4, { opacity: 0 }]]);
+      box(st, 50.2, 82.5, 48.5, null, 'mini', 'V2 · 붙여넣은 이미지 5초');
+      show(st.lastChild, 5, T - .5);
+      cursor([[0, ...OFF], go(1.1, P(p, 530, 80)), go(1.35, P(p, 530, 80), 1), go(3.4, P(p, 180, 80)), go(3.8, P(p, 180, 80), 1), go(4.6, [40, 88]), [T, ...OFF]]);
+      caption('F5로 지금 화면을 복사, F6으로 복사한 그림을 타임라인에');
+      void dst;
+    },
+    puppet() {
+      const p = pane('puppet-p0', 744, 296); p.swap('puppet-p1', 2.45, T - .6);
+      const m = mon('Character'); m.img('puppet-m0'); m.vid('puppet-v', 2.9, T - .5);
+      const a = P(p, 336, 152), b = P(p, 313, 170);
+      cursor([[0, ...OFF], go(1, a), go(1.3, a, 1), [2.3, b[0], b[1]], go(2.4, b), go(3.3, [40, 88]), [T, ...OFF]]);
+      toast(4, 10, '핀을 끌면 그만큼 휘어요 (키프레임 기록)', 2.6, T - .8);
+      caption('그림에 핀을 찍고 끌면 그 부분이 움직여요 (베타)');
     }
   };
 
+  // ---------- 소리: BGM + 클릭 소리 (클립을 눌러서 시작하니까 브라우저가 소리를 허락함) ----------
+  const AU = { on: true, ctx: null, click: null, bgm: null, src: null, loading: null };
+  try { if (localStorage.getItem('kiriSound') === '0') AU.on = false; } catch (e) {}
+  function audioInit() {
+    if (AU.loading) return AU.loading;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve();
+    AU.ctx = new AC();
+    const load = u => fetch(u).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AU.ctx.decodeAudioData(b, ok, no)));
+    AU.loading = Promise.all([load(A + 'click.mp3'), load(A + 'bgm.mp3')]).then(([c, b]) => { AU.click = c; AU.bgm = b; }).catch(() => {});
+    return AU.loading;
+  }
+  function bgmStart() {
+    if (!AU.on || !AU.ctx || !AU.bgm || AU.src) return;
+    const s = AU.ctx.createBufferSource(), g = AU.ctx.createGain(); s.buffer = AU.bgm; s.loop = true; g.gain.value = .2;
+    s.connect(g); g.connect(AU.ctx.destination); s.start(); AU.src = s;
+  }
+  function bgmStop() { if (AU.src) { try { AU.src.stop(); } catch (e) {} AU.src = null; } }
+  function clickSnd() {
+    if (!AU.on || !AU.ctx || !AU.click || paused) return;
+    const s = AU.ctx.createBufferSource(), g = AU.ctx.createGain(); s.buffer = AU.click; g.gain.value = .9;
+    s.connect(g); g.connect(AU.ctx.destination); s.start();
+  }
+  function soundLoop() {
+    const t = time();
+    if (!paused) clicks.forEach(c => { if ((lastT < c && t >= c) || (t < lastT && (c > lastT || c <= t))) clickSnd(); });
+    lastT = t; raf = requestAnimationFrame(soundLoop);
+  }
+  function sound(on) {
+    AU.on = on; try { localStorage.setItem('kiriSound', on ? '1' : '0'); } catch (e) {}
+    if (!on) bgmStop(); else if (anims.length && !paused) audioInit().then(() => { if (AU.ctx.state === 'suspended') AU.ctx.resume(); bgmStart(); });
+    return on;
+  }
+
   // ---------- 재생 ----------
-  function stop() { anims.forEach(a => a.cancel()); anims = []; if (st) st.innerHTML = ''; }
+  function stop() { anims.forEach(a => a.cancel()); anims = []; clicks = []; cancelAnimationFrame(raf); bgmStop(); if (st) { st.querySelectorAll('video').forEach(v => v.pause()); st.innerHTML = ''; } }
   function play(id, host) {
     stop();
     if (!st) { st = document.createElement('div'); st.className = 'st'; host.appendChild(st); }
     if (!D[id]) return;
     paused = false;                       // 새로 고르면 항상 처음부터 자동 재생
     D[id](); fadeAll();
+    lastT = 0; raf = requestAnimationFrame(soundLoop);
     if (reduce) { paused = true; anims.forEach(a => { a.pause(); a.currentTime = T * 1000 * .72; }); }
+    else if (AU.on) audioInit().then(() => { if (AU.ctx && AU.ctx.state === 'suspended') AU.ctx.resume(); if (anims.length) bgmStart(); });
   }
   function toggle() {
     paused = !paused;
     anims.forEach(a => paused ? a.pause() : a.play());
+    if (st) st.querySelectorAll('video').forEach(v => { if (paused) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    if (AU.ctx) paused ? AU.ctx.suspend() : AU.ctx.resume();
     return paused;
   }
   function time() { const a = anims[0]; return a ? (a.currentTime % (T * 1000)) / 1000 : 0; }
-  return { play, stop, toggle, time, T, ids: Object.keys(D), get paused() { return paused; } };
+  return { play, stop, toggle, time, sound, T, ids: Object.keys(D), get paused() { return paused; }, get soundOn() { return AU.on; } };
 })();

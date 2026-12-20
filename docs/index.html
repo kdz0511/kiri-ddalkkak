@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>딸깍이 시리즈</title>
-<meta name="claude:search" content="Kiri 딸깍이 시리즈 설치 사이트. 프리미어 프로 화면처럼 꾸민 페이지에서 무료 플러그인 12개를 타임라인 클립으로 보여주고, 클립을 누르면 효과 컨트롤 패널에 설명이 떠요. 딸깍이 허브 설치 파일을 받는 다운로드 페이지.">
-<meta name="description" content="프리미어 프로 무료 플러그인 12개. 딸깍이 허브 하나 깔면 골라서 설치·업데이트·삭제.">
+<meta name="claude:search" content="Kiri 딸깍이 시리즈 설치 사이트. 프리미어 프로 화면처럼 꾸민 페이지에서 무료 플러그인 13개를 타임라인 클립으로 보여주고, 클립을 누르면 효과 컨트롤 패널에 설명이 떠요. 딸깍이 허브 설치 파일을 받는 다운로드 페이지.">
+<meta name="description" content="프리미어 프로 무료 플러그인 13개. 딸깍이 허브 하나 깔면 골라서 설치·업데이트·삭제.">
 <meta property="og:title" content="딸깍이 시리즈 — 프리미어 프로 무료 플러그인">
 <meta property="og:description" content="딸깍이 허브 하나 깔면 플러그인을 골라서 설치·업데이트·삭제">
 <meta property="og:image" content="og.jpg">
@@ -87,85 +87,34 @@ h1,h2,h3,p{margin:0}
 .mon[data-t=demo] .frame .v,.mon[data-t=demo] .cap{display:none}
 .st{position:relative;width:100%;aspect-ratio:16/9;max-height:100%;container-type:inline-size;overflow:hidden;font-size:1.6cqw;color:#e6e6e6;line-height:1.35;word-break:keep-all}
 .st>*,.st div{position:absolute;box-sizing:border-box}
-.st .sc{background:#33353b;border-radius:1cqw;overflow:hidden}
-.st .sc .win{background:#3d4047;border-radius:.5cqw}
-.st .sc .desk{background:#2b2d32}
-.st .ps{display:flex;flex-direction:column;align-items:center}
-.st .ps i,.st .ps b{display:block;background:var(--c)}
-.st .ps i{width:46%;aspect-ratio:1;border-radius:50%;margin-bottom:6%}
-.st .ps b{width:100%;aspect-ratio:2/1.05;border-radius:48% 48% 6% 6%/70% 70% 8% 8%}
-.st .tl{background:#1d1d20;border:1px solid #2c2c31;border-radius:.8cqw;padding:0}
+.st{background:#141416}
+.st .pn,.st .mn{border-radius:.6cqw;overflow:hidden;background:#1d1d1f;box-shadow:0 0 0 1px #2e2e33,0 .6cqw 1.6cqw rgba(0,0,0,.35)}
+.st .pn img,.st .mn img,.st .lay img,.st .lay video,.st .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.st .lay{background:#1d1d1f}
+.st .mn{background:#000}
+.st .mlab{font:600 1.15cqw/1 system-ui,sans-serif;color:#8c8c8c;display:flex;align-items:flex-end;white-space:nowrap}
+.st .chip{background:rgba(20,20,22,.82);color:#fff;border-radius:2cqw;padding:.35cqw .9cqw;font-size:1.25cqw;font-weight:700;white-space:nowrap;z-index:2}
+.st .dcap{text-align:center;font-size:1.55cqw;font-weight:700;color:#d8d8d8}
+.st .pbar{background:#1a1a1d;border:1px solid #34343a;border-radius:1cqw;overflow:hidden;z-index:3}
+.st .pbar i{position:absolute;left:0;top:0;bottom:0;background:#e0695a}
+.st .pbar span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.05cqw;font-weight:800;color:#fff;mix-blend-mode:difference}
+.st .toast{background:#2c2c31;border:1px solid #44444b;border-radius:.8cqw;padding:.8cqw 1.2cqw;font-size:1.35cqw;font-weight:700;white-space:nowrap;z-index:4;box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.4)}
+.st .sub{text-align:center}
+.st .sub span{display:inline-block;font-weight:900;font-size:2.3cqw;color:#fff;-webkit-text-stroke:.14em #111;paint-order:stroke fill}
+.st .tlm{background:#1d1d20}
 .st .tlab{display:flex;align-items:center;justify-content:center;font:600 1.15cqw/1 Consolas,Menlo,monospace;color:#8c8c8c}
-.st .trow{background:#232327;border-radius:.4cqw}
-.st .clp{background:var(--c);border-radius:.4cqw;overflow:hidden;display:flex;align-items:center;padding:0 .7cqw;font-size:1.15cqw;font-weight:700;color:#fff;white-space:nowrap}
-.st .clp.sel{outline:.22cqw solid #fff;outline-offset:-.22cqw}
-.st .clp.wav{background:repeating-linear-gradient(90deg,#3f8a5c 0 .25cqw,#2f6b47 .25cqw .5cqw)}
-.st .fxb{background:#fff;color:#1a1a1a;font:italic 800 1cqw/1 sans-serif;padding:.25cqw .4cqw;border-radius:.3cqw}
-.st .tph{width:.18cqw;background:#e0695a;top:0;bottom:0}
-.st .ui,.st .phone{background:#242428;border:1px solid #36363c;border-radius:1cqw;padding:0}
-.st .uit{padding:1cqw 1.2cqw;font-weight:800;font-size:1.5cqw;color:#fff;border-bottom:1px solid #34343a}
-.st .inp{display:flex;align-items:center;gap:.6cqw;background:#1a1a1d;border:1px solid #3a3a40;border-radius:.6cqw;padding:0 1cqw;font-size:1.6cqw;white-space:nowrap}
-.st .inp em{font-style:normal;color:#8c8c8c}
-.st .inp span{display:inline-flex}
-.st .res,.st .line{display:flex;align-items:center;padding:0 1cqw;border-radius:.5cqw;font-size:1.45cqw;color:#cfcfcf}
-.st .line{padding:0}
-.st .line b{color:#e0695a;margin-right:.6cqw}
-.st .btn{display:grid;place-items:center;background:#2f2f35;border:1px solid #3c3c43;border-radius:.6cqw;font-size:1.35cqw;font-weight:700;color:#e6e6e6;text-align:center}
-.st .btn.pri{background:#e0695a;border-color:#e0695a;color:#1a1a1a}
-.st .stk{display:grid;place-items:center;background:#2f2f35;border-radius:.6cqw;font-size:2cqw;font-weight:900}
-.st .drag{font-size:2cqw;font-weight:900;color:#fff;-webkit-text-stroke:.12em #1b1b1b;paint-order:stroke fill;transform-origin:0 0}
-.st .key{background:#2c2c31;border:1px solid #44444b;border-bottom-width:.35cqw;border-radius:.6cqw;padding:.6cqw 1.2cqw;font-weight:800;font-size:1.6cqw;color:#fff}
-.st .cur{width:2.2cqw;z-index:5;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.4))}
+.st .tv{background:#4d6fb8;border-radius:.3cqw;border:1px solid #7d99d4}
+.st .ta{background:repeating-linear-gradient(90deg,#3f8a5c 0 .25cqw,#2f6b47 .25cqw .5cqw);border-radius:.3cqw}
+.st .gap{background:rgba(224,105,90,.45);border:.18cqw solid #e0695a;border-radius:.3cqw}
+.st .cover{background:#1d1d1f}
+.st .thumb{border:.25cqw solid #fff;border-radius:.4cqw;overflow:hidden;z-index:4;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.5)}
+.st .mini{font-size:1.2cqw;font-weight:700;color:#9fb6e6;text-align:center}
+.st .empty{text-align:center;color:#666;font-size:1.4cqw}
+.st .cur{width:2.2cqw;z-index:6;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.5))}
 .st .cur svg{display:block;width:100%;transform-origin:0 0}
 .st .cur path{fill:#fff;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
-.st .rip{width:4cqw;aspect-ratio:1;border:.25cqw solid #e0695a;border-radius:50%;z-index:4}
-.st .side b{display:block;font-size:2cqw;color:#fff;margin-bottom:.8cqw}
-.st .side p{margin:0;font-size:1.4cqw;color:#9a9a9a;line-height:1.6}
-.st .guide{border:.2cqw dashed #e0695a;border-radius:.4cqw}
-.st .bar{background:#1a1a1d;border-radius:1cqw;overflow:hidden}
-.st .barf{background:#e0695a;border-radius:1cqw}
-.st .small{font-size:1.25cqw;color:#9a9a9a}
-.st .small.ok{color:#7fd38f}
-.st .scap,.st .capl{text-align:center;font-weight:900;font-size:2.4cqw;color:#fff;-webkit-text-stroke:.13em #1b1b1b;paint-order:stroke fill}
-.st .phone{border-radius:1.6cqw;overflow:hidden;background:#1b1b1e}
-.st .phh{display:grid;place-items:center;background:#26262b;font-weight:700;font-size:1.3cqw}
-.st .bub{background:#33343a;border-radius:1.2cqw;padding:.7cqw 1cqw;font-size:1.3cqw;transform-origin:0 50%}
-.st .bub.me{background:#e0695a;color:#1a1a1a;font-weight:700;transform-origin:100% 50%}
-.st .ball{aspect-ratio:1;border-radius:50%;background:#e6e6e6}
-.st .dot{width:1.3cqw;aspect-ratio:1;border-radius:50%;background:#e0695a;border:.25cqw solid #fff;transform:translate(-50%,-50%)}
-.st .tag,.st .tagm{background:#e0695a;color:#1a1a1a;font-weight:800;font-size:1.2cqw;padding:.3cqw .7cqw;border-radius:.4cqw;white-space:nowrap}
-.st .kf{width:1.3cqw;aspect-ratio:1;background:#e6e6e6;transform:rotate(45deg)}
-.st .tl.big{border-radius:1cqw}
-.st .flex{display:flex;align-items:stretch;gap:0}
-.st .seg{position:relative;display:flex;align-items:center;justify-content:space-around;overflow:hidden;background:#2f6b47;flex:none}
-.st .seg.s{border-radius:.3cqw}
-.st .seg.q{background:#2a4d39}
-.st .seg i{display:block;width:.35cqw;background:#7fd38f;border-radius:.2cqw;flex:none}
-.st .seg .qov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(224,105,90,.85);color:#1a1a1a;font-weight:800;font-size:1.2cqw;white-space:nowrap}
-.st .big{font-size:1.6cqw;color:#cfcfcf}
-.st .big b{color:#e0695a;font-size:2.4cqw;margin-right:.6cqw}
-.st .hd{font-size:2.4cqw;font-weight:900;color:#fff}
-.st .crop{border:.25cqw solid #e0695a;box-shadow:0 0 0 100cqw rgba(0,0,0,.55);border-radius:.3cqw}
-.st .phin{background:#33353b;overflow:hidden}
-.st .tmp{display:grid;place-items:center;font-weight:800;font-size:1.2cqw}
-.st .tmp.top{background:#e0695a;color:#1a1a1a}
-.st .tmp.bot{background:#26262b;color:#bdbdbd}
-.st .arrow svg{width:100%;fill:none;stroke:#8c8c8c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st .face{aspect-ratio:1;border:.22cqw solid #e6e6e6;border-radius:.4cqw}
-.st .face.main{border-color:#e0695a}
-.st .mos{aspect-ratio:1;display:grid!important;grid-template-columns:repeat(4,1fr);border-radius:.3cqw;overflow:hidden}
-.st .mos i{display:block}
-.st .flick{background:#fff}
-.st .band{background:rgba(0,0,0,.35)}
-.st .graph svg{width:100%;height:100%}
-.st .graph polyline{fill:none;stroke:#e0695a;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.st .graph .flat{stroke:#7fd38f}
-.st .chip{background:#2f2f35;border-radius:2cqw;padding:.3cqw .8cqw;font-size:1.2cqw;text-align:center}
-.st .toast{background:#2c2c31;border:1px solid #3c3c43;border-radius:.8cqw;padding:.8cqw 1.2cqw;font-size:1.35cqw;font-weight:700}
-.st .pic{background:#e9e3d6;border:.3cqw solid #fff;border-radius:.4cqw;overflow:hidden}
-.st .pic i{position:absolute;left:12%;top:16%;width:22%;aspect-ratio:1;border-radius:50%;background:#e0695a}
-.st .pic b{position:absolute;left:0;right:0;bottom:0;height:42%;background:#6f8f6a;clip-path:polygon(0 100%,0 45%,30% 0,55% 55%,75% 25%,100% 60%,100% 100%)}
-.st .shot{background:#fff}
+.st .rip{width:4cqw;aspect-ratio:1;border:.25cqw solid #e0695a;border-radius:50%;z-index:5}
+.st .shot{background:#fff;z-index:3}
 .st .fade{background:#141416;z-index:9;pointer-events:none}
 .mon .ctl .tr i{cursor:pointer;border-radius:6px}
 .mon .ctl .tr i:hover{background:#2a2a2a;color:#fff}
@@ -185,7 +134,7 @@ h1,h2,h3,p{margin:0}
         <img class="lg" src="logo.svg" alt="딸깍이 로고">
         <div>
           <h1>딸깍이<br>시리즈</h1>
-          <p style="word-break:keep-all">자막, 컷, 쇼츠 변환, 모자이크까지.<br>손 많이 가는 편집을 버튼 하나로.<br>12개 전부 무료.</p>
+          <p style="word-break:keep-all">자막, 컷, 쇼츠 변환, 모자이크까지.<br>손 많이 가는 편집을 버튼 하나로.<br>13개 전부 무료.</p>
         </div>
       </div>
       <div class="cap">딸깍. 끝났어요</div>
@@ -194,7 +143,7 @@ h1,h2,h3,p{margin:0}
     </div>
     <div class="ctl">
       <span class="tc now" id="tcNow">00:00:01:12</span>
-      <span class="tr"><i data-a="prev" title="이전 플러그인">⏮</i><i data-a="back" title="처음부터">◀</i><i data-a="play" title="재생/일시정지">▶</i><i data-a="next" title="다음 플러그인">⏭</i></span>
+      <span class="tr"><i data-a="prev" title="이전 플러그인">⏮</i><i data-a="back" title="처음부터">◀</i><i data-a="play" title="재생/일시정지">▶</i><i data-a="next" title="다음 플러그인">⏭</i><i data-a="snd" title="소리 켜기/끄기">🔊</i></span>
       <span class="tc" id="tcEnd">00:00:12:00</span>
     </div>
     <div class="scrub"></div>
@@ -268,7 +217,7 @@ h1,h2,h3,p{margin:0}
 </style>
 <div class="tlw" id="tl">
   <section class="pan tl">
-    <div class="tabs"><b class="on">타임라인: 플러그인 12개</b><b>시퀀스 01</b></div>
+    <div class="tabs"><b class="on">타임라인: 플러그인 13개</b><b>시퀀스 01</b></div>
     <div class="bar"><span class="tc">00:00:04:18</span><span>클립을 누르면 위 모니터에서 미리보기가 나와요</span><span class="hint">허브에서 필요한 것만 골라 설치</span></div>
     <div class="grid" id="tlg"></div>
   </section>
@@ -344,9 +293,10 @@ h1,h2,h3,p{margin:0}
     ['cut','딸깍이컷','말 없는 구간을 찾아서 자동으로 잘라내요','',0,'rose',2,0,24],
     ['shorts','딸깍이쇼츠','가로 영상을 쇼츠 세로로. 얼굴이나 찍은 곳을 따라가고, 쇼츠 틀 MOGRT도 그대로','',0,'magenta',2,25,42],
     ['faceblur','딸깍이모자이크','주인공만 빼고 나머지 얼굴을 모자이크·블러','',1,'laven',2,68,32],
-    ['deflicker','딸깍이깜빡이','형광등·LED 깜빡임과 롤링 줄무늬를 분석해서 보정','',1,'forest',3,0,33],
-    ['grab','딸깍이링크','유튜브·치지직·숲 링크를 붙여넣으면 영상을 받아 타임라인으로','',0,'teal',3,34,33],
-    ['paste','딸깍이캡처','복사한 이미지를 바로 붙여넣고, 지금 프레임을 복사','F6 · F5',0,'blue',3,68,32]
+    ['deflicker','딸깍이깜빡이','형광등·LED 깜빡임과 롤링 줄무늬를 분석해서 보정','',1,'forest',3,0,24],
+    ['grab','딸깍이링크','유튜브·치지직·숲 링크를 붙여넣으면 영상을 받아 타임라인으로','',0,'teal',3,25,24],
+    ['paste','딸깍이캡처','복사한 이미지를 바로 붙여넣고, 지금 프레임을 복사','F6 · F5',0,'blue',3,50,24],
+    ['puppet','딸깍이퍼펫','그림에 핀을 찍고 끌면 그 부분이 움직여요. 키프레임으로 애니메이션까지 (베타)','',1,'mango',3,75,25]
   ];
   const tracks = ['V4','V3','V2','V1'];
   const amp = i => Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 14 + 2;
@@ -399,6 +349,7 @@ h1,h2,h3,p{margin:0}
   }
   g.addEventListener('click', e => { const c = e.target.closest('.clip'); if (c) demo(c.dataset.id); });
   pick('shorts');
+  mon.querySelector('[data-a=snd]').textContent = KiriDemo.soundOn ? '🔊' : '🔇';
 
   mon.querySelector('.tabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -409,6 +360,7 @@ h1,h2,h3,p{margin:0}
     const i = order.indexOf(cur);
     if (a.dataset.a === 'prev') return demo(order[(i + order.length - 1) % order.length]);
     if (a.dataset.a === 'next') return demo(order[(i + 1) % order.length]);
+    if (a.dataset.a === 'snd') { a.textContent = KiriDemo.sound(!KiriDemo.soundOn) ? '🔊' : '🔇'; return; }
     if (a.dataset.a === 'back' || mon.dataset.t !== 'demo') return demo(cur);
     playBtn.textContent = KiriDemo.toggle() ? '▶' : '❚❚';
   });
