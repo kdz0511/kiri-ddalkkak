@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>딸깍이 시리즈</title>
+<meta name="claude:search" content="Kiri 딸깍이 시리즈 설치 사이트. 프리미어 프로 화면처럼 꾸민 페이지에서 무료 플러그인 12개를 타임라인 클립으로 보여주고, 클립을 누르면 효과 컨트롤 패널에 설명이 떠요. 딸깍이 허브 설치 파일을 받는 다운로드 페이지.">
+<meta name="description" content="프리미어 프로 무료 플러그인 12개. 딸깍이 허브 하나 깔면 골라서 설치·업데이트·삭제.">
+<meta property="og:title" content="딸깍이 시리즈 — 프리미어 프로 무료 플러그인">
+<meta property="og:description" content="딸깍이 허브 하나 깔면 플러그인을 골라서 설치·업데이트·삭제">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121212">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 프리미어 프로 작업 화면처럼: 회색 패널, 재생헤드·포인트는 키리 눈 색(#e0695a), 클립 라벨 색 */
+:root{color-scheme:dark;--app:#121212;--pan:#1c1c1c;--head:#1c1c1c;--edge:#2a2a2a;--ink:#dcdcdc;--mute:#8c8c8c;--faint:#5e5e5e;--blue:#e0695a;--val:#f2917f;--sel:#fff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--app);color:var(--ink);font:15px/1.55 Pretendard,"Malgun Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+.tc{font-family:"Consolas","Menlo",ui-monospace,monospace;letter-spacing:.02em}
+.pan{background:var(--pan);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.tabs{display:flex;align-items:stretch;height:44px;padding:0 6px;background:var(--head);border-bottom:1px solid var(--edge);font-size:13px;overflow-x:auto}
+.tabs b,.tabs button{display:flex;align-items:center;padding:0 12px;font:inherit;font-weight:500;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.tabs .on{color:var(--ink);border-bottom-color:var(--blue)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.menu{display:flex;align-items:center;gap:4px;height:56px;padding:0 max(16px,2.4vw);background:var(--app);border-bottom:1px solid var(--edge);font-size:14px}
+.menu .me{display:flex;align-items:center;gap:9px;margin-right:12px;font-weight:700;text-decoration:none}
+.menu .me img{width:30px;height:30px}
+.menu a.m{padding:7px 12px;border-radius:8px;text-decoration:none;color:#bdbdbd}
+.menu a.m:hover{background:#2a2a2a;color:#fff}
+.menu .ws{margin-left:auto;display:flex;gap:2px;font-size:13px;color:var(--mute)}
+.menu .ws span{padding:5px 10px}
+.menu .ws .on{color:#fff;border-bottom:2px solid var(--blue)}
+@media(max-width:720px){.menu a.m,.menu .ws{display:none}}
+</style>
+<div class="menu">
+  <a class="me" href="#top"><img src="logo.svg" alt="">딸깍이 시리즈</a>
+  <a class="m" href="#tl">플러그인</a>
+  <a class="m" href="#how">설치</a>
+  <a class="m" href="#faq">질문</a>
+  <a class="m" href="https://github.com/kdz0511/kiri-ddalkkak">GitHub</a>
+  <div class="ws"><span>학습</span><span class="on">편집</span><span>색상</span><span>오디오</span></div>
+</div>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;padding:12px;max-width:1500px;margin:0 auto}
+.mon .frame{position:relative;aspect-ratio:16/9;margin:16px 16px 0;background:#fff;overflow:hidden;border-radius:8px}
+.mon .frame .v{position:absolute;inset:0;display:grid;grid-template-columns:42% 1fr;align-items:center;color:#1b1b1b}
+.mon .frame .v img{width:100%;height:100%;object-fit:contain;object-position:50% 60%}
+.mon .frame .v>div{padding:0 7% 0 4%}
+.mon .frame h1{font-size:clamp(28px,4.4vw,58px);font-weight:900;line-height:1.02;letter-spacing:-.03em}
+.mon .frame .v p{margin-top:12px;font-size:clamp(13px,1.35vw,17px);color:#555}
+.cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-weight:900;font-size:clamp(15px,2.2vw,28px);color:#fff;-webkit-text-stroke:0.13em #1b1b1b;paint-order:stroke fill;letter-spacing:-.01em}
+.mon .frame .h{position:absolute;inset:0;background:#151518;display:none;place-items:center}
+.mon .frame .h img{height:100%;width:auto}
+.mon[data-t=hub] .frame .v,.mon[data-t=hub] .cap{display:none}
+.mon[data-t=hub] .frame .h{display:grid}
+.mon .ctl{display:flex;align-items:center;gap:14px;padding:10px 14px 14px;font-size:13px;color:var(--mute)}
+.mon .ctl .tc.now{color:var(--val);font-size:15px}
+.mon .ctl .tr{display:flex;gap:4px;margin:0 auto}
+.mon .ctl .tr i{width:30px;height:26px;display:grid;place-items:center;color:#9a9a9a;font-style:normal}
+.mon .scrub{height:3px;margin:0 16px;background:#2e2e2e;border-radius:2px;position:relative}
+.mon .scrub::after{content:"";position:absolute;left:38%;top:-5px;width:2px;height:14px;background:var(--blue)}
+.dl{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 16px 18px;min-height:58px;border-radius:12px;background:var(--blue);color:#1a1a1a;font-size:18px;font-weight:800;text-decoration:none}
+.dl:hover{background:#4c9bee}
+.dl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dl svg{width:22px;height:22px}
+.dl small{font-weight:500;font-size:13px;opacity:.85}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mon .frame{aspect-ratio:4/5}.mon .frame .v{grid-template-columns:1fr;grid-template-rows:55% 1fr;text-align:center}.mon .frame .v>div{padding:0 6%}.mon .frame .v p{padding:0}.cap{bottom:4%}}
+</style>
+<main class="work" id="top">
+  <section class="pan mon" id="mon" data-t="kiri">
+    <div class="tabs" role="tablist">
+      <button class="on" data-t="kiri" role="tab">프로그램: 딸깍이 시리즈</button>
+      <button data-t="hub" role="tab">프로그램: 딸깍이 허브</button>
+    </div>
+    <div class="frame">
+      <div class="v">
+        <img src="kiri.webp" alt="딸깍이 캐릭터">
+        <div>
+          <h1>딸깍이<br>시리즈</h1>
+          <p>프리미어 프로 무료 플러그인 12개. 허브 하나 깔고 필요한 것만 골라 쓰세요.</p>
+        </div>
+      </div>
+      <div class="cap">편집하다 귀찮은 거, 딸깍으로 끝</div>
+      <div class="h"><img src="hub.webp" alt="딸깍이 허브 화면: 플러그인 목록과 설치·업데이트·삭제 버튼"></div>
+    </div>
+    <div class="ctl">
+      <span class="tc now">00:00:01:12</span>
+      <span class="tr"><i>⏮</i><i>◀</i><i>▶</i><i>⏭</i></span>
+      <span class="tc">00:00:12:00</span>
+    </div>
+    <div class="scrub"></div>
+    <div style="height:14px"></div>
+    <a class="dl" href="https://github.com/kdz0511/kiri-ddalkkak/releases/latest/download/KiriHub-Setup.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      딸깍이 허브 받기 <small id="ver">Windows</small>
+    </a>
+  </section>
+
+<style>
+.fx .body{padding:6px 0 10px;font-size:14px}
+.fx .grp{display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:700;color:#fff}
+.fx .grp em{font-style:normal;font-size:11px;color:var(--mute)}
+.fx .grp .sw{width:12px;height:12px;border-radius:2px}
+.fx .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:6px 14px 6px 34px}
+.fx .r span{color:#b4b4b4}
+.fx .r b{font-weight:500;color:var(--val)}
+.fx .r b.t{color:var(--ink)}
+.fx .note{margin:12px 14px 4px;padding:11px 13px;background:#242424;border-radius:10px;color:var(--mute);font-size:13px}
+.side{display:grid;gap:12px;grid-template-rows:auto 1fr}
+</style>
+  <div class="side">
+    <section class="pan fx" id="fx">
+      <div class="tabs"><b class="on">효과 컨트롤</b><b>Lumetri 색상</b><b>오디오 클립 믹서</b></div>
+      <div class="body" id="fxb"></div>
+    </section>
+    <section class="pan fx">
+      <div class="tabs"><b class="on">정보</b></div>
+      <div class="body">
+        <div class="grp">딸깍이 허브</div>
+        <div class="r"><span>버전</span><b id="ver2">최신</b></div>
+        <div class="r"><span>운영체제</span><b>Windows 10 / 11 (64비트)</b></div>
+        <div class="r"><span>프리미어</span><b>2022 이상</b></div>
+        <div class="r"><span>가격</span><b>무료</b></div>
+        <div class="r"><span>패치노트</span><b class="t"><a href="https://github.com/kdz0511/kiri-ddalkkak/releases">GitHub 릴리스</a></b></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<style>
+.tlw{max-width:1500px;margin:0 auto;padding:0 12px 12px}
+.tl .bar{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--mute)}
+.tl .bar .tc{color:var(--val);font-size:16px}
+.tl .bar .hint{margin-left:auto}
+.tl .grid{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr)}
+.tl .ruler{grid-column:2;position:relative;height:28px;border-bottom:1px solid var(--edge);overflow:hidden}
+.tl .ruler span{position:absolute;top:6px;font-size:11px;color:var(--faint);padding-left:5px;border-left:1px solid #333}
+.tl .lab{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute);border-right:1px solid var(--edge)}
+.tl .lab.on{color:var(--val)}
+.tl .trk{position:relative;height:66px;border-bottom:1px solid #232323}
+.tl .trk.a{height:40px}
+.clip{position:absolute;top:6px;bottom:6px;margin-left:3px;width:calc(var(--w) - 6px)!important;border-radius:8px;padding:8px 28px 8px 11px;color:#fff;text-align:left;font:inherit;border:0;cursor:pointer;overflow:hidden;background:var(--c);transition:filter .12s}
+.clip:hover{filter:brightness(1.12)}
+.clip b{display:block;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip small{display:block;font-size:12px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.clip i{position:absolute;right:6px;top:5px;font-style:italic;font-weight:800;font-size:11px;opacity:.65}
+.clip.sel{outline:2px solid var(--sel);outline-offset:-2px}
+.clip:focus-visible{outline:2px solid var(--val);outline-offset:-2px}
+.aclip{position:absolute;top:7px;bottom:7px;margin-left:3px;border-radius:7px;background:#264d31;overflow:hidden}
+.aclip svg{width:100%;height:100%;display:block}
+.ph{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--blue);pointer-events:none;z-index:3}
+.ph::before{content:"";position:absolute;top:0;left:-7px;width:13px;height:14px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+@media(max-width:720px){
+  .tl .grid{display:block}.tl .ruler,.tl .lab,.ph,.tl .trk.a{display:none}
+  .tl .trk{height:auto;display:grid;gap:6px;padding:6px 10px;border:0}
+  .clip{position:relative;min-height:56px;width:auto!important;margin-left:0}
+  .tl .bar .hint{display:none}
+}
+</style>
+<div class="tlw" id="tl">
+  <section class="pan tl">
+    <div class="tabs"><b class="on">타임라인: 플러그인 12개</b><b>시퀀스 01</b></div>
+    <div class="bar"><span class="tc">00:00:04:18</span><span>클립을 누르면 효과 컨트롤에 설명이 떠요</span><span class="hint">허브에서 필요한 것만 [설치]</span></div>
+    <div class="grid" id="tlg"></div>
+  </section>
+</div>
+
+<style>
+.low{max-width:1500px;margin:0 auto;padding:0 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px}
+.hist ol{list-style:none;margin:0;padding:8px 0}
+.hist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:12px 16px}
+.hist li+li{border-top:1px solid #1c1c1c}
+.hist li .ic{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#1a1a1a;display:grid;place-items:center;font-weight:800}
+.hist li b{font-size:16px;color:#fff}
+.hist li p{color:#a8a8a8;font-size:14px}
+.hist li p em{font-style:normal;color:var(--val)}
+.smart{margin:4px 16px 18px;padding:13px 15px;background:#2a2418;border-radius:10px;font-size:14px;color:#e6d3a8}
+.smart b{color:#fff}
+.faq details{border-top:1px solid #1c1c1c}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:15px;font-weight:600;color:#e6e6e6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"";border:5px solid transparent;border-left:7px solid #9a9a9a;margin-right:-2px;transform-origin:3px 5px;transition:transform .12s}
+.faq details[open] summary::before{transform:rotate(90deg)}
+.faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.faq details p{padding:0 16px 14px 34px;color:#a8a8a8;font-size:14px}
+.faq details p b{color:var(--val);font-weight:500}
+@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="low">
+  <section class="pan hist" id="how">
+    <div class="tabs"><b class="on">작업 내역</b><b>정보</b></div>
+    <ol>
+      <li><span class="ic">1</span><b>딸깍이 허브 받기</b><p>위의 [딸깍이 허브 받기] 버튼으로 받고 실행. 관리자 권한 창에서 <em>[예]</em>.</p></li>
+      <li><span class="ic">2</span><b>플러그인 고르기</b><p>허브 목록에서 쓸 것만 <em>[설치]</em>. 귀찮으면 <em>[전부 설치]</em>.</p></li>
+      <li><span class="ic">3</span><b>프리미어에서 열기</b><p>프리미어를 켜고 <em>창 → 확장</em>. 딸깍이펙트·캡처는 단축키로 바로 돼요.</p></li>
+    </ol>
+    <div class="smart"><b>"Windows의 PC 보호"가 뜨면</b> [추가 정보] → [실행]. 개인이 무료로 배포하는 거라 코드 서명이 없어서 처음 한 번 떠요.</div>
+  </section>
+
+  <section class="pan faq" id="faq">
+    <div class="tabs"><b class="on">도움말</b></div>
+    <details><summary>맥에서도 되나요?</summary><p>아직 <b>Windows 10 / 11 (64비트)</b>만 돼요. 프리미어는 2022 이상.</p></details>
+    <details><summary>업데이트는요?</summary><p>허브가 트레이(시계 옆)에서 새 버전을 보고 알려줘요. 허브에서 <b>[모두 업데이트]</b>. 패널 위 업데이트 알림을 눌러도 허브로 넘어가요.</p></details>
+    <details><summary>프리미어 켜둔 채로 설치해도 돼요?</summary><p>대부분 돼요. 프리미어를 다시 켜면 메뉴에 생겨요. 효과 파일이 들어 있는 <b>딸깍이모자이크·딸깍이깜빡이</b>만 프리미어를 끌 때까지 허브가 기다렸다가 설치해요.</p></details>
+    <details><summary>지우려면?</summary><p>허브에서 <b>[삭제] → [정말 삭제]</b>. 허브까지 지우려면 Windows 설정 → 앱에서 <b>딸깍이 허브</b> 제거. 그때 플러그인도 같이 지울지 물어봐요.</p></details>
+    <details><summary>창 → 확장에 안 보여요</summary><p>프리미어를 완전히 껐다 켜보세요. 그래도 없으면 허브에서 그 플러그인을 <b>[삭제]</b> 후 다시 <b>[설치]</b>.</p></details>
+    <details><summary>오류 제보는 어디로?</summary><p>허브 아래 <b>로그 폴더</b> 내용이랑 같이 <a href="https://github.com/kdz0511/kiri-ddalkkak/issues">GitHub 이슈</a>로 남겨주세요.</p></details>
+  </section>
+</div>
+
+<style>
+.status{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:18px max(16px,2.4vw) 26px;font-size:13px;color:var(--faint)}
+.status a{color:var(--mute);text-decoration:none}
+.status a:hover{color:#fff}
+.status .r{margin-left:auto;display:flex;gap:16px}
+</style>
+<footer class="status">
+  <span>Kiri 딸깍이 시리즈 · 무료 프리미어 프로 플러그인</span>
+  <span class="r"><a href="https://github.com/kdz0511/kiri-ddalkkak/releases">패치노트</a><a href="https://github.com/kdz0511/kiri-ddalkkak">GitHub</a><a href="#top">맨 위로</a></span>
+</footer>
+
+<script>
+{
+  // 프리미어 라벨 색 (톤 다운)
+  const C = { violet:'#6e4fa8', iris:'#4b55a8', carib:'#1f7a71', laven:'#8f4f9a', cerul:'#1d6a96', forest:'#3f6b2f', rose:'#a33d5d', mango:'#a8601f', teal:'#24676a', magenta:'#8a2860', tan:'#7d6a3f', blue:'#2f53a3' };
+  // [id, 이름, 하는 일, 단축키, 효과 파일, 색, 트랙(0=V4), 시작%, 길이%]
+  const P = [
+    ['search','딸깍이펙트','효과·트랜지션을 이름으로 찾아서 고른 클립에 바로 넣어요','Ctrl + Space',0,'iris',0,0,30],
+    ['pad','딸깍이패드','자주 쓰는 효과·모션·조정 레이어를 버튼 한 번에. 이징 곡선, 쇼츠 가이드까지','',0,'violet',0,31,36],
+    ['emote','딸깍이모지','이모지·텍스트 스티커를 골라서 타임라인에 바로','',0,'mango',0,68,32],
+    ['caption','딸깍이자막','말소리를 받아써서 자막 클립으로 자동 배치','',0,'tan',1,0,38],
+    ['talk','딸깍이톡','대본을 넣으면 메신저 대화 화면 영상으로','',0,'carib',1,39,26],
+    ['track','딸깍이트래킹','점을 찍으면 따라가는 위치 키프레임','',0,'cerul',1,66,34],
+    ['cut','딸깍이컷','말 없는 구간을 찾아서 자동으로 잘라내요','',0,'rose',2,0,24],
+    ['shorts','딸깍이쇼츠','가로 영상을 쇼츠 세로로. 얼굴이나 찍은 곳을 따라가고, 쇼츠 틀 MOGRT도 그대로','',0,'magenta',2,25,42],
+    ['faceblur','딸깍이모자이크','주인공만 빼고 나머지 얼굴을 모자이크·블러','',1,'laven',2,68,32],
+    ['deflicker','딸깍이깜빡이','형광등·LED 깜빡임과 롤링 줄무늬를 분석해서 보정','',1,'forest',3,0,33],
+    ['grab','딸깍이링크','유튜브·치지직·숲 링크를 붙여넣으면 영상을 받아 타임라인으로','',0,'teal',3,34,33],
+    ['paste','딸깍이캡처','복사한 이미지를 바로 붙여넣고, 지금 프레임을 복사','F6 · F5',0,'blue',3,68,32]
+  ];
+  const tracks = ['V4','V3','V2','V1'];
+  const amp = i => Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 14 + 2;
+  const wave = () => { let d = 'M0 20'; for (let i = 0; i <= 100; i += 2) d += ' L' + i + ' ' + (20 - amp(i)).toFixed(1); for (let i = 100; i >= 0; i -= 2) d += ' L' + i + ' ' + (20 + amp(i)).toFixed(1); return '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="' + d + 'Z" fill="#7fd38f" opacity=".7"/></svg>'; };
+  let h = '<div></div><div class="ruler">' + [0,10,20,30,40,50,60,70,80,90].map(p => '<span class="tc" style="left:' + p + '%">00:00:' + String(p / 5 | 0).padStart(2, '0') + ':00</span>').join('') + '</div>';
+  tracks.forEach((t, ti) => {
+    h += '<div class="lab' + (t === 'V1' ? ' on' : '') + '">' + t + '</div><div class="trk">' +
+      P.filter(p => p[6] === ti).map(p => '<button class="clip" data-id="' + p[0] + '" style="--c:' + C[p[5]] + ';--w:' + p[8] + '%;left:' + p[7] + '%;width:' + p[8] + '%"><b>' + p[1] + '</b><small>' + p[2] + '</small><i>fx</i></button>').join('') + '</div>';
+  });
+  h += '<div class="lab">A1</div><div class="trk a">' + [[0,22],[24,9],[35,30],[67,14],[83,17]].map(([l, w]) => '<div class="aclip" style="left:' + l + '%;width:calc(' + w + '% - 6px)">' + wave() + '</div>').join('') + '</div>';
+  h += '<div class="ph" style="left:calc(52px + (100% - 52px) * .47)"></div>';
+  const g = document.getElementById('tlg'); g.innerHTML = h;
+
+  const fxb = document.getElementById('fxb');
+  function pick(id) {
+    const p = P.find(x => x[0] === id); if (!p) return;
+    g.querySelectorAll('.clip').forEach(c => c.classList.toggle('sel', c.dataset.id === id));
+    fxb.innerHTML = '<div class="grp"><span class="sw" style="background:' + C[p[5]] + '"></span>' + p[1] + ' <em>· 플러그인</em></div>' +
+      '<div class="r"><span>하는 일</span><b class="t">' + p[2] + '</b></div>' +
+      (p[3] ? '<div class="r"><span>단축키</span><b>' + p[3] + '</b></div>' : '<div class="r"><span>여는 곳</span><b>창 → 확장 → ' + p[1] + '</b></div>') +
+      '<div class="r"><span>효과 파일</span><b>' + (p[4] ? '있음 (.aex)' : '없음') + '</b></div>' +
+      '<div class="r"><span>설치</span><b>허브에서 [설치]</b></div>' +
+      '<div class="note">' + (p[4] ? '효과 파일이 있어서 프리미어를 끈 뒤에 설치돼요. 허브가 끌 때까지 기다려줘요.' : '프리미어가 켜져 있어도 설치돼요. 다시 켜면 메뉴에 생겨요.') + '</div>';
+  }
+  g.addEventListener('click', e => { const c = e.target.closest('.clip'); if (c) pick(c.dataset.id); });
+  pick('shorts');
+
+  const mon = document.getElementById('mon');
+  mon.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    mon.dataset.t = b.dataset.t;
+    mon.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  });
+
+  // GitHub Pages에서는 최신 버전 번호를 읽어서 보여줌
+  fetch('https://api.github.com/repos/kdz0511/kiri-ddalkkak/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(r => {
+      if (!r || !r.tag_name) return;
+      const v = String(r.tag_name).replace(/^v/i, ''), a = (r.assets || []).find(x => x.name === 'KiriHub-Setup.exe');
+      document.getElementById('ver').textContent = 'v' + v + (a && a.size ? ' · ' + (a.size / 1048576).toFixed(1) + 'MB' : '');
+      document.getElementById('ver2').textContent = v;
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
