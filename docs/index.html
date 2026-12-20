@@ -61,6 +61,7 @@ h1,h2,h3,p{margin:0}
 .mon .frame{position:relative;aspect-ratio:16/9;margin:16px 16px 0;background:#fff;overflow:hidden;border-radius:8px}
 .mon .frame .v{position:absolute;inset:0;display:grid;grid-template-columns:42% 1fr;align-items:center;color:#1b1b1b}
 .mon .frame .v img{width:100%;height:100%;object-fit:contain;object-position:50% 60%}
+.mon .frame .v img.lg{width:62%;height:auto;justify-self:center;filter:drop-shadow(0 0 0 transparent)}
 .mon .frame .v>div{padding:0 7% 0 4%}
 .mon .frame h1{font-size:clamp(28px,4.4vw,58px);font-weight:900;line-height:1.02;letter-spacing:-.03em}
 .mon .frame .v p{margin-top:12px;font-size:clamp(13px,1.35vw,17px);color:#555}
@@ -81,7 +82,7 @@ h1,h2,h3,p{margin:0}
 .dl svg{width:22px;height:22px}
 .dl small{font-weight:500;font-size:13px;opacity:.85}
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.mon .frame{aspect-ratio:4/5}.mon .frame .v{grid-template-columns:1fr;grid-template-rows:46% 1fr;text-align:center}.mon .frame .v>div{padding:0 6% 16%;align-self:start}.mon .frame .v p{padding:0}.cap{bottom:4%}}
+@media(max-width:560px){.mon .frame{aspect-ratio:4/5}.mon .frame .v{grid-template-columns:1fr;grid-template-rows:46% 1fr;text-align:center}.mon .frame .v>div{padding:0 6% 16%;align-self:start}.mon .frame .v img.lg{width:38%;align-self:end;margin-bottom:6%}.mon .frame .v p{padding:0}.cap{bottom:4%}}
 </style>
 <main class="work" id="top">
   <section class="pan mon" id="mon" data-t="kiri">
@@ -91,7 +92,7 @@ h1,h2,h3,p{margin:0}
     </div>
     <div class="frame">
       <div class="v">
-        <img src="kiri.webp" alt="딸깍이 캐릭터">
+        <img class="lg" src="logo.svg" alt="딸깍이 로고">
         <div>
           <h1>딸깍이<br>시리즈</h1>
           <p style="word-break:keep-all">자막, 컷, 쇼츠 변환, 모자이크까지.<br>손 많이 가는 편집을 버튼 하나로.<br>12개 전부 무료.</p>
