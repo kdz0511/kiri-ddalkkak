@@ -27,7 +27,7 @@
 @font-face{font-family:'Paperozi';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');font-weight:900;font-display:swap}
 
 /* 프리미어 프로 작업 화면처럼: 회색 패널, 재생헤드·포인트는 키리 눈 색(#e0695a), 클립 라벨 색 */
-:root{color-scheme:dark;--app:#121212;--pan:#1c1c1c;--head:#1c1c1c;--edge:#2a2a2a;--ink:#dcdcdc;--mute:#8c8c8c;--faint:#5e5e5e;--blue:#e0695a;--val:#f2917f;--sel:#fff}
+:root{color-scheme:dark;--app:#0d0d0d;--pan:#1d1d1d;--head:#1d1d1d;--edge:#2b2b2b;--ink:#dcdcdc;--mute:#8c8c8c;--faint:#5e5e5e;--blue:#e0695a;--val:#f2917f;--sel:#fff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--app);color:var(--ink);font:15px/1.55 Paperozi,"Malgun Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -35,10 +35,13 @@ a{color:inherit}
 img{max-width:100%;display:block}
 h1,h2,h3,p{margin:0}
 .tc{font-family:"Consolas","Menlo",ui-monospace,monospace;letter-spacing:.02em}
-.pan{background:var(--pan);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
-.tabs{display:flex;align-items:stretch;height:44px;padding:0 6px;background:var(--head);border-bottom:1px solid var(--edge);font-size:13px;overflow-x:auto}
-.tabs b,.tabs button{display:flex;align-items:center;padding:0 12px;font:inherit;font-weight:500;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
-.tabs .on{color:var(--ink);border-bottom-color:var(--blue)}
+.pan{background:var(--pan);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.pan:focus-within,.pan:hover{border-color:#3a3a3a}
+.tabs{display:flex;align-items:stretch;height:34px;padding:0 4px;background:var(--head);border-bottom:1px solid var(--edge);font-size:12.5px;overflow-x:auto;scrollbar-width:none}
+.tabs::after{content:"";flex:0 0 22px;margin-left:auto;background:center/12px no-repeat url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M1 3h10M1 6h10M1 9h10%27 stroke=%27%23777%27 stroke-width=%271.3%27/%3E%3C/svg%3E")}
+.tabs b,.tabs button{display:flex;align-items:center;padding:0 10px;font:inherit;font-weight:500;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.tabs b:hover,.tabs button:hover{color:#cfcfcf}
+.tabs .on{color:#fff;font-weight:700;border-bottom-color:var(--blue)}
 .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -46,28 +49,46 @@ h1,h2,h3,p{margin:0}
 <body>
 
 <style>
-.menu{display:flex;align-items:center;gap:4px;height:56px;padding:0 max(16px,2.4vw);background:var(--app);border-bottom:1px solid var(--edge);font-size:14px}
-.menu .me{display:flex;align-items:center;gap:9px;margin-right:12px;font-weight:700;text-decoration:none}
-.menu .me img{width:30px;height:30px}
-.menu a.m{padding:7px 12px;border-radius:8px;text-decoration:none;color:#bdbdbd}
-.menu a.m:hover{background:#2a2a2a;color:#fff}
-.menu .ws{margin-left:auto;display:flex;gap:2px;font-size:13px;color:var(--mute)}
-.menu .ws span{padding:5px 10px}
-.menu .ws .on{color:#fff;border-bottom:2px solid var(--blue)}
-@media(max-width:720px){.menu a.m,.menu .ws{display:none}}
+.menu{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:46px;padding:0 10px;background:var(--app);font-size:13px}
+.menu .l,.menu .r{display:flex;align-items:center;gap:2px}
+.menu .r{justify-content:flex-end;gap:6px}
+.menu .me{display:flex;align-items:center;margin-right:10px}
+.menu .me img{width:28px;height:28px;border-radius:6px}
+.menu .md{padding:6px 12px;border-radius:7px;text-decoration:none;color:#a9a9a9;font-weight:600}
+.menu .md:hover{color:#fff;background:#1f1f1f}
+.menu .md.on{color:#fff}
+.menu .ti{color:#8a8a8a;font-size:12.5px;white-space:nowrap}
+.menu .ti b{color:#cfcfcf;font-weight:600}
+.menu .ic{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;color:#9a9a9a;text-decoration:none}
+.menu .ic:hover{background:#1f1f1f;color:#fff}
+.menu .ic svg{width:16px;height:16px}
+.menu .go{display:flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:7px;background:var(--blue);color:#1a1a1a;font-weight:700;text-decoration:none;white-space:nowrap}
+.menu .go:hover{background:#ea8272}
+@media(max-width:860px){.menu{grid-template-columns:1fr auto}.menu .ti{display:none}}
+@media(max-width:520px){.menu .md:not(.on){display:none}.menu .gh{display:none}}
 </style>
-<div class="menu">
-  <a class="me" href="#top"><img src="logo.png" alt="">키리 시리즈</a>
-  <a class="m" href="#tl">플러그인</a>
-  <a class="m" href="#how">설치</a>
-  <a class="m" href="#faq">질문</a>
-  <a class="m" href="https://github.com/kdz0511/kiri-ddalkkak">GitHub</a>
-  <div class="ws"><span>학습</span><span class="on">편집</span><span>색상</span><span>오디오</span></div>
-</div>
+<header class="menu">
+  <div class="l">
+    <a class="me" href="#top"><img src="logo.png" alt="키리"></a>
+    <a class="md" href="#how" data-pane="how">가져오기</a>
+    <a class="md on" href="#top">편집</a>
+    <a class="md" href="#get">내보내기</a>
+  </div>
+  <div class="ti"><b>키리 시리즈</b> · 플러그인 15개 · 편집됨</div>
+  <div class="r">
+    <a class="ic" href="#faq" data-pane="faq" title="도움말"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3M8 11.6v.1"/></svg></a>
+    <a class="ic gh" href="https://github.com/kdz0511/kiri-ddalkkak" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .7a7.3 7.3 0 0 0-2.3 14.2c.4.1.5-.2.5-.4v-1.3c-2 .4-2.5-.9-2.5-.9-.3-.8-.8-1.1-.8-1.1-.7-.5 0-.5 0-.5.7.1 1.1.8 1.1.8.7 1.1 1.7.8 2.1.6.1-.5.3-.8.5-1-1.6-.2-3.3-.8-3.3-3.6 0-.8.3-1.4.8-1.9-.1-.2-.3-.9.1-1.9 0 0 .6-.2 2 .8a7 7 0 0 1 3.6 0c1.4-1 2-.8 2-.8.4 1 .2 1.7.1 1.9.5.5.8 1.1.8 1.9 0 2.8-1.7 3.4-3.3 3.6.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.3 7.3 0 0 0 8 .7Z"/></svg></a>
+    <a class="go" href="#get">키리 허브 받기</a>
+  </div>
+</header>
 
 <style>
-.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;padding:12px;max-width:1500px;margin:0 auto}
-.mon .frame{position:relative;aspect-ratio:16/9;margin:16px 16px 0;background:#fff;overflow:hidden;border-radius:8px}
+
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:6px;padding:0 6px 6px;max-width:1920px;margin:0 auto}
+.work>.side{order:-1}
+.mon{display:flex;flex-direction:column}
+.mon .stage{flex:1;display:grid;place-items:center;background:#111;margin:0;padding:12px 12px 0}
+.mon .frame{position:relative;aspect-ratio:16/9;width:100%;background:#fff;overflow:hidden;border-radius:2px}
 .mon .frame .v{position:absolute;inset:0;display:grid;grid-template-columns:42% 1fr;align-items:center;color:#1b1b1b}
 .mon .frame .v img{width:100%;height:100%;object-fit:contain;object-position:50% 60%}
 .mon .frame .v img.lg{width:62%;height:auto;justify-self:center;filter:drop-shadow(0 0 0 transparent)}
@@ -79,13 +100,16 @@ h1,h2,h3,p{margin:0}
 .mon .frame .h img{height:100%;width:auto}
 .mon[data-t=hub] .frame .v,.mon[data-t=hub] .cap{display:none}
 .mon[data-t=hub] .frame .h{display:grid}
-.mon .ctl{display:flex;align-items:center;gap:14px;padding:10px 14px 14px;font-size:13px;color:var(--mute)}
+.mon .ctl{display:flex;align-items:center;gap:14px;padding:6px 12px 6px;font-size:12px;color:var(--mute);background:#111}
+.mon .fit{display:flex;gap:6px;align-items:center}
+.mon .fit span{padding:2px 7px;border:1px solid #333;border-radius:5px;font-size:11.5px;color:#aaa}
 .mon .ctl .tc.now{color:var(--val);font-size:15px}
 .mon .ctl .tr{display:flex;gap:4px;margin:0 auto}
 .mon .ctl .tr i{width:30px;height:26px;display:grid;place-items:center;color:#9a9a9a;font-style:normal}
-.mon .scrub{height:3px;margin:0 16px;background:#2e2e2e;border-radius:2px;position:relative}
+.mon .scrubw{background:#111;padding:4px 12px 10px}
+.mon .scrub{height:3px;background:#2e2e2e;border-radius:2px;position:relative}
 .mon .scrub::after{content:"";position:absolute;left:38%;top:-5px;width:2px;height:14px;background:var(--blue)}
-.dl{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 16px 18px;min-height:58px;border-radius:12px;background:var(--blue);color:#1a1a1a;font-size:18px;font-weight:800;text-decoration:none}
+.dl{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 12px 12px;min-height:50px;border-radius:8px;background:var(--blue);color:#1a1a1a;font-size:18px;font-weight:800;text-decoration:none}
 .dl:hover{background:#ea8272}
 .dl:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .dl svg{width:22px;height:22px}
@@ -210,6 +234,7 @@ h1,h2,h3,p{margin:0}
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.mon .frame{aspect-ratio:4/5}.mon .frame .v{grid-template-columns:1fr;grid-template-rows:46% 1fr;text-align:center}.mon[data-t=demo] .frame{aspect-ratio:16/9}.mon .frame .v>div{padding:0 6% 16%;align-self:start}.mon .frame .v img.lg{width:38%;align-self:end;margin-bottom:6%}.mon .frame .v p{padding:0}.cap{bottom:4%}}
 </style>
+
 <main class="work" id="top">
   <section class="pan mon" id="mon" data-t="kiri">
     <div class="tabs" role="tablist">
@@ -217,6 +242,7 @@ h1,h2,h3,p{margin:0}
       <button data-t="hub" role="tab">프로그램: 키리 허브</button>
       <button data-t="demo" role="tab" id="demoTab" hidden>미리보기</button>
     </div>
+    <div class="stage">
     <div class="frame">
       <div class="v">
         <img class="lg" src="logo.png" alt="키리 로고">
@@ -229,21 +255,21 @@ h1,h2,h3,p{margin:0}
       <div class="d" id="demo" aria-live="polite"></div>
       <div class="h"><img src="hub.webp" alt="키리 허브 화면: 플러그인 목록과 설치·업데이트·삭제 버튼"></div>
     </div>
+    </div>
     <div class="ctl">
       <span class="tc now" id="tcNow">00:00:01:12</span>
       <span class="tr"><i data-a="prev" title="이전 플러그인">⏮</i><i data-a="back" title="처음부터">◀</i><i data-a="play" title="재생/일시정지">▶</i><i data-a="next" title="다음 플러그인">⏭</i><i data-a="snd" title="소리 켜기/끄기">🔊</i></span>
-      <span class="tc" id="tcEnd">00:00:12:00</span>
+      <span class="fit"><span>맞추기</span><span>전체</span></span><span class="tc" id="tcEnd">00:00:12:00</span>
     </div>
-    <div class="scrub"></div>
-    <div style="height:14px"></div>
-    <a class="dl" href="https://github.com/kdz0511/kiri-ddalkkak/releases/latest/download/KiriHub-Setup.exe">
+    <div class="scrubw"><div class="scrub"></div></div>
+    <a class="dl" id="get" href="https://github.com/kdz0511/kiri-ddalkkak/releases/latest/download/KiriHub-Setup.exe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
       키리 허브 받기 <small id="ver">Windows</small>
     </a>
   </section>
 
 <style>
-.fx .body{padding:6px 0 10px;font-size:14px}
+.fx .body{padding:4px 0 10px;font-size:13.5px}
 .fx .grp{display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:700;color:#fff}
 .fx .grp em{font-style:normal;font-size:11px;color:var(--mute)}
 .fx .grp .sw{width:12px;height:12px;border-radius:2px}
@@ -252,7 +278,7 @@ h1,h2,h3,p{margin:0}
 .fx .r b{font-weight:500;color:var(--val)}
 .fx .r b.t{color:var(--ink)}
 .fx .note{margin:12px 14px 4px;padding:11px 13px;background:#242424;border-radius:10px;color:var(--mute);font-size:13px}
-.side{display:grid;gap:12px;grid-template-rows:auto 1fr}
+.side{display:grid;gap:6px;grid-template-rows:1fr auto}
 </style>
   <div class="side">
     <section class="pan fx" id="fx">
@@ -264,7 +290,7 @@ h1,h2,h3,p{margin:0}
       <div class="body">
         <div class="grp">키리 허브</div>
         <div class="r"><span>버전</span><b id="ver2">최신</b></div>
-        <div class="r"><span>운영체제</span><b>Windows 10 / 11 (64비트)</b></div>
+        <div class="r"><span>운영체제</span><b>Windows 10 / 11 · macOS (일부)</b></div>
         <div class="r"><span>프리미어</span><b>2022 이상</b></div>
         <div class="r"><span>가격</span><b>무료</b></div>
         <div class="r"><span>패치노트</span><b class="t"><a href="https://github.com/kdz0511/kiri-ddalkkak/releases">GitHub 릴리스</a></b></div>
@@ -274,16 +300,23 @@ h1,h2,h3,p{margin:0}
 </main>
 
 <style>
-.tlw{max-width:1500px;margin:0 auto;padding:0 12px 12px}
-.tl .bar{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--mute)}
-.tl .bar .tc{color:var(--val);font-size:16px}
+
+.tl .bar{display:flex;align-items:center;gap:14px;padding:7px 12px;border-bottom:1px solid var(--edge);font-size:12px;color:var(--mute)}
+.tl .bar .tb{display:flex;gap:2px}
+.tl .bar .tb i{width:24px;height:22px;display:grid;place-items:center;border-radius:5px;color:#8a8a8a}
+.tl .bar .tb i.on{color:var(--val)}
+.tl .bar .tb svg{width:14px;height:14px}
+.tl .bar .tc{color:var(--val);font-size:17px}
 .tl .bar .hint{margin-left:auto}
-.tl .grid{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr)}
+.tl .grid{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr)}
 .tl .ruler{grid-column:2;position:relative;height:28px;border-bottom:1px solid var(--edge);overflow:hidden}
 .tl .ruler span{position:absolute;top:6px;font-size:11px;color:var(--faint);padding-left:5px;border-left:1px solid #333}
-.tl .lab{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute);border-right:1px solid var(--edge)}
+.tl .lab{display:flex;align-items:center;gap:7px;padding:0 8px;font-size:12px;color:var(--mute);border-right:1px solid var(--edge);background:#191919}
+.tl .lab svg{width:12px;height:12px;flex:none;color:#666}
+.tl .lab span{flex:1;text-align:center;padding:2px 0;border-radius:4px}
+.tl .lab.on span{background:#2f2f2f}
 .tl .lab.on{color:var(--val)}
-.tl .trk{position:relative;height:66px;border-bottom:1px solid #232323}
+.tl .trk{position:relative;height:60px;border-bottom:1px solid #232323}
 .tl .trk.a{height:40px}
 .clip{position:absolute;top:6px;bottom:6px;margin-left:3px;width:calc(var(--w) - 6px)!important;border-radius:8px;padding:8px 28px 8px 11px;color:#fff;text-align:left;font:inherit;border:0;cursor:pointer;overflow:hidden;background:var(--c);transition:filter .12s}
 .clip:hover{filter:brightness(1.12)}
@@ -303,55 +336,105 @@ h1,h2,h3,p{margin:0}
   .tl .bar .hint{display:none}
 }
 </style>
-<div class="tlw" id="tl">
-  <section class="pan tl">
-    <div class="tabs"><b class="on">타임라인: 플러그인 15개</b><b>시퀀스 01</b></div>
-    <div class="bar"><span class="tc">00:00:04:18</span><span>클립을 누르면 위 모니터에서 미리보기가 나와요</span><span class="hint">허브에서 필요한 것만 골라 설치</span></div>
-    <div class="grid" id="tlg"></div>
-  </section>
-</div>
-
 <style>
-.low{max-width:1500px;margin:0 auto;padding:0 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px}
-.hist ol{list-style:none;margin:0;padding:8px 0}
-.hist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:12px 16px}
+
+.hist ol{list-style:none;margin:0;padding:4px 0}
+.hist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:10px 14px}
 .hist li+li{border-top:1px solid #1c1c1c}
-.hist li .ic{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#1a1a1a;display:grid;place-items:center;font-weight:800}
-.hist li b{font-size:16px;color:#fff}
-.hist li p{color:#a8a8a8;font-size:14px}
+.hist li .ic{grid-row:span 2;width:24px;height:24px;font-size:12.5px;border-radius:50%;background:var(--blue);color:#1a1a1a;display:grid;place-items:center;font-weight:800}
+.hist li b{font-size:14.5px;color:#fff}
+.hist li p{color:#a8a8a8;font-size:13px}
 .hist li p em{font-style:normal;color:var(--val)}
-.smart{margin:4px 16px 18px;padding:13px 15px;background:#2a2418;border-radius:10px;font-size:14px;color:#e6d3a8}
+.smart{margin:4px 14px 14px;padding:11px 13px;background:#2a2418;border-radius:8px;font-size:13px;color:#e6d3a8}
 .smart b{color:#fff}
 .faq details{border-top:1px solid #1c1c1c}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:15px;font-weight:600;color:#e6e6e6}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13.5px;font-weight:600;color:#e6e6e6}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before{content:"";border:5px solid transparent;border-left:7px solid #9a9a9a;margin-right:-2px;transform-origin:3px 5px;transition:transform .12s}
 .faq details[open] summary::before{transform:rotate(90deg)}
 .faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.faq details p{padding:0 16px 14px 34px;color:#a8a8a8;font-size:14px}
+.faq details p{padding:0 14px 12px 32px;color:#a8a8a8;font-size:13px}
 .faq details p b{color:var(--val);font-weight:500}
-@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr)}}
+
 </style>
-<div class="low">
-  <section class="pan hist" id="how">
-    <div class="tabs"><b class="on">작업 내역</b><b>정보</b></div>
+<style>
+/* 아래 줄: 프리미어 편집 작업 영역처럼 프로젝트 | 도구 | 타임라인 | 오디오 미터 */
+.row2{display:grid;grid-template-columns:minmax(250px,1fr) 38px minmax(0,3.1fr) 42px;gap:6px;padding:0 6px 6px;max-width:1920px;margin:0 auto}
+.proj{position:relative;min-height:430px}
+.proj .pane{position:absolute;inset:34px 0 0;overflow:auto;display:none;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.proj .pane.on{display:block}
+.proj .find{display:flex;align-items:center;gap:8px;margin:8px 10px 4px;padding:0 9px;height:28px;border-radius:6px;background:#141414;border:1px solid #2e2e2e;color:#777}
+.proj .find svg{width:13px;height:13px;flex:none}
+.proj .find input{flex:1;background:none;border:0;outline:0;color:#ddd;font:inherit;font-size:12.5px}
+.proj .bin{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:12px;color:#9a9a9a}
+.proj .bin svg{width:14px;height:14px;color:#c9a35a}
+.pl{list-style:none;margin:0;padding:0 0 8px}
+.pl li{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 26px;font-size:13px;cursor:pointer;color:#cfcfcf}
+.pl li:hover{background:#262626}
+.pl li.sel{background:#33465f;color:#fff}
+.pl li .lb{width:10px;height:10px;border-radius:2px;flex:none}
+.pl li .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl li .ty{font-size:11px;color:#777;font-style:italic;font-weight:700}
+.pl li.mac .ty::before{content:"mac · ";font-style:normal;font-weight:500}
+.macbox{margin:2px 14px 14px;padding:11px 13px;background:#1a2230;border-radius:8px;font-size:13px;color:#b9c7dc}
+.macbox b{color:#fff}
+.macbox code{display:block;margin-top:8px;padding:8px 10px;background:#0f141c;border-radius:6px;font:12px/1.45 Consolas,Menlo,monospace;color:#d7e3f5;word-break:break-all;user-select:all}
+.macbox button{margin-top:8px;height:28px;padding:0 12px;border-radius:6px;border:1px solid #3a4b66;background:none;color:#cfe0ff;font:inherit;font-size:12.5px;cursor:pointer}
+.tools{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0}
+.tools i{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:#9a9a9a}
+.tools i.on{background:#2e2e2e;color:#fff}
+.tools i:hover{color:#fff}
+.tools svg{width:16px;height:16px}
+.meters{display:flex;flex-direction:column;padding:10px 6px 8px}
+.meters .bars{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.meters .bar{position:relative;background:#151515;border-radius:2px;overflow:hidden}
+.meters .bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--lv,0%);transition:height .08s linear;
+  background:linear-gradient(to top,#3fae5a 0 70%,#d8c33c 70% 88%,#e0695a 88%) bottom/100% var(--full,300px) no-repeat}
+.meters .db{display:flex;justify-content:space-between;margin-top:6px;font:10px/1 Consolas,Menlo,monospace;color:#666}
+@media(max-width:720px){.mon .fit,.tl .bar .tb{display:none}.mon .ctl{gap:8px}.mon .stage{padding:8px 8px 0}}
+@media(max-width:1100px){.row2{grid-template-columns:minmax(230px,1fr) minmax(0,2.4fr)}.tools,.meters{display:none}}
+@media(max-width:900px){
+  .work{grid-template-columns:minmax(0,1fr)}.work>.side{order:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .row2>.proj{order:2;min-height:0}.proj .pane{position:static}
+}
+</style>
+<div class="row2">
+  <section class="pan proj" id="proj">
+    <div class="tabs" role="tablist"><button class="on" data-p="list" role="tab">프로젝트: 키리 시리즈</button><button data-p="how" role="tab">작업 내역</button><button data-p="faq" role="tab">도움말</button></div>
+    <div class="pane on" data-p="list">
+      <label class="find"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input id="pq" placeholder="플러그인 찾기" aria-label="플러그인 찾기"></label>
+      <div class="bin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.5 4.5a1 1 0 0 1 1-1h3.3l1.4 1.6h6.3a1 1 0 0 1 1 1v6.4a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg>플러그인 <span id="pcount">15개 항목</span></div>
+      <ul class="pl" id="plist"></ul>
+    </div>
+    <div class="pane hist" data-p="how" id="how">
     <ol>
-      <li><span class="ic">1</span><b>키리 허브 받기</b><p>위 버튼으로 받아서 실행하고, 관리자 권한을 물어보면 예를 눌러주세요.</p></li>
+      <li><span class="ic">1</span><b>키리 허브 받기</b><p>키리 허브 받기 버튼으로 받아서 실행하고, 관리자 권한을 물어보면 예를 눌러주세요.</p></li>
       <li><span class="ic">2</span><b>플러그인 고르기</b><p>허브 목록에서 쓸 것만 설치하면 돼요. 다 쓸 거면 한 번에 전부 설치할 수도 있어요.</p></li>
       <li><span class="ic">3</span><b>프리미어에서 열기</b><p>프리미어 위쪽 창 메뉴의 확장에 들어 있어요. 키리 런처 하나만 꺼내두면 나머지 패널은 거기서 바로 열 수 있어요. 키리펙트랑 키리클립보드는 단축키로도 열려요.</p></li>
     </ol>
     <div class="smart"><b>"Windows의 PC 보호" 창이 뜨면</b> 추가 정보를 누르고 실행을 누르세요. 개인이 무료로 만드는 거라 코드 서명이 없어서 처음에 한 번 떠요.</div>
-  </section>
-
-  <section class="pan faq" id="faq">
-    <div class="tabs"><b class="on">도움말</b></div>
-    <details><summary>맥에서도 되나요?</summary><p>아직 <b>Windows 10 / 11 (64비트)</b>만 돼요. 프리미어는 2022 이상.</p></details>
+      <div class="macbox"><b>맥은 터미널에 한 줄</b>이면 돼요. 맥에서 되는 플러그인만 골라서 깔아줘요. (키리펙트·패드·쇼츠·모지·채팅·트래킹)
+        <code id="macCmd">bash -c "$(curl -fsSL https://raw.githubusercontent.com/kdz0511/kiri-ddalkkak/main/mac/install.sh)"</code>
+        <button type="button" id="macCopy">명령 복사</button>
+      </div>
+    </div>
+    <div class="pane faq" data-p="faq" id="faq">
+    <details><summary>맥에서도 되나요?</summary><p>일부 돼요. <b>키리펙트·키리패드·키리쇼츠·키리모지·키리채팅·키리트래킹</b>은 맥에서도 쓸 수 있고, 작업 내역 탭의 터미널 명령 한 줄로 설치해요. 단축키랑 나머지 플러그인은 차례로 넣을게요. 윈도우는 Windows 10 / 11 (64비트), 프리미어는 2022 이상.</p></details>
     <details><summary>업데이트는요?</summary><p>허브가 시계 옆 트레이에 있다가 새 버전이 나오면 알려줘요. 허브에서 모두 업데이트를 누르면 끝이에요. 패널 위에 뜨는 알림을 눌러도 허브가 열려요.</p></details>
     <details><summary>프리미어 켜둔 채로 설치해도 돼요?</summary><p>대부분 돼요. 프리미어를 다시 켜면 메뉴에 생겨요. 효과 파일이 들어 있는 <b>키리모자이크·키리디플리커·키리퍼펫·키리뽀샵</b>만 프리미어를 끌 때까지 허브가 기다렸다가 설치해요.</p></details>
     <details><summary>지우려면?</summary><p>허브에서 지울 플러그인의 삭제를 두 번 누르면 돼요. 허브까지 지우려면 Windows 설정의 앱 목록에서 키리 허브를 제거하세요. 그때 플러그인도 같이 지울지 물어봐요.</p></details>
     <details><summary>확장 메뉴에 안 보여요</summary><p>프리미어를 완전히 껐다가 다시 켜보세요. 그래도 없으면 허브에서 그 플러그인을 지웠다가 다시 설치해주세요.</p></details>
     <details><summary>오류 제보는 어디로?</summary><p>허브 아래 <b>로그 폴더</b> 내용이랑 같이 <a href="https://github.com/kdz0511/kiri-ddalkkak/issues">GitHub 이슈</a>로 남겨주세요.</p></details>
+    </div>
   </section>
+  <section class="pan tools" aria-hidden="true"><i class="on" title="선택 도구 (V)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5v10l2.7-2.6 1.8 4 1.6-.7-1.8-3.9h3.7Z" fill="currentColor" stroke="none"/></svg></i><i title="앞으로 트랙 선택 (A)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v10M6 8h7M10.5 5.5 13 8l-2.5 2.5"/></svg></i><i title="잔물결 편집 (B)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v10M11 3v10M5 8h6M8 5.5 5.5 8 8 10.5"/></svg></i><i title="자르기 도구 (C)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M6.5 3.5a2 2 0 1 1-3 2.6M9.5 12.5a2 2 0 1 0 3-2.6"/></svg></i><i title="밀어넣기 도구 (Y)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M5.5 5.5 3 8l2.5 2.5M10.5 5.5 13 8l-2.5 2.5"/></svg></i><i title="펜 도구 (P)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 5 7l6-4 2 2-4 6Z"/><path d="M3 13l3.5-3.5"/></svg></i><i title="손 도구 (H)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5V4a1 1 0 0 1 2 0v3.5V3a1 1 0 0 1 2 0v4.5V4a1 1 0 0 1 2 0v5.5a4 4 0 0 1-4 4h-.6a3.5 3.5 0 0 1-2.8-1.4L2.5 10a1 1 0 0 1 1.6-1.2l1.4 1.2"/></svg></i><i title="문자 도구 (T)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h9M8 3.5v9M6 12.5h4"/></svg></i></section>
+  <section class="pan tl" id="tl">
+    <div class="tabs"><b class="on">시퀀스: 플러그인 15개</b><b>시퀀스 01</b></div>
+    <div class="bar"><span class="tc">00:00:04:18</span><span class="tb" aria-hidden="true"><i class="on" title="스냅"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2.5v6a4 4 0 0 0 8 0v-6M4 5.5h2.5M9.5 5.5H12"/></svg></i><i class="on" title="연결된 선택"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 9.5 9.5 6.5M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1"/></svg></i><i title="마커 추가"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4.5 2.5h7v8L8 13.5l-3.5-3Z"/></svg></i></span><span>클립을 누르면 모니터에서 미리보기가 나와요</span><span class="hint">허브에서 필요한 것만 골라 설치</span></div>
+    <div class="grid" id="tlg"></div>
+  </section>
+  <section class="pan meters" aria-hidden="true"><div class="bars"><div class="bar" id="mL"></div><div class="bar" id="mR"></div></div><div class="db"><span>L</span><span>R</span></div></section>
 </div>
 
 <style>
@@ -389,21 +472,62 @@ h1,h2,h3,p{margin:0}
     ['puppet','키리퍼펫','그림에 핀을 찍고 끌면 그 부분이 움직여요. 키프레임으로 애니메이션까지 (베타)','',1,'mango',3,67,33]
   ];
   const tracks = ['V4','V3','V2','V1'];
+  const LOCK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>', EYE = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 6s1.8-3.5 5-3.5S11 6 11 6 9.2 9.5 6 9.5 1 6 1 6Z"/><circle cx="6" cy="6" r="1.5"/></svg>';
+  const MAC = ['search','pad','shorts','emote','talk','track'];
   const amp = i => Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 14 + 2;
   const wave = () => { let d = 'M0 20'; for (let i = 0; i <= 100; i += 2) d += ' L' + i + ' ' + (20 - amp(i)).toFixed(1); for (let i = 100; i >= 0; i -= 2) d += ' L' + i + ' ' + (20 + amp(i)).toFixed(1); return '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="' + d + 'Z" fill="#7fd38f" opacity=".7"/></svg>'; };
   let h = '<div></div><div class="ruler">' + [0,10,20,30,40,50,60,70,80,90].map(p => '<span class="tc" style="left:' + p + '%">00:00:' + String(p / 5 | 0).padStart(2, '0') + ':00</span>').join('') + '</div>';
   tracks.forEach((t, ti) => {
-    h += '<div class="lab' + (t === 'V1' ? ' on' : '') + '">' + t + '</div><div class="trk">' +
+    h += '<div class="lab' + (t === 'V1' ? ' on' : '') + '">' + LOCK + '<span>' + t + '</span>' + EYE + '</div><div class="trk">' +
       P.filter(p => p[6] === ti).map(p => '<button class="clip" data-id="' + p[0] + '" style="--c:' + C[p[5]] + ';--w:' + p[8] + '%;left:' + p[7] + '%;width:' + p[8] + '%"><b>' + p[1] + '</b><small>' + p[2] + '</small><i>fx</i></button>').join('') + '</div>';
   });
-  h += '<div class="lab">A1</div><div class="trk a">' + [[0,22],[24,9],[35,30],[67,14],[83,17]].map(([l, w]) => '<div class="aclip" style="left:' + l + '%;width:calc(' + w + '% - 6px)">' + wave() + '</div>').join('') + '</div>';
-  h += '<div class="ph" style="left:calc(52px + (100% - 52px) * .47)"></div>';
+  h += '<div class="lab">' + LOCK + '<span>A1</span><svg viewBox="0 0 12 12"></svg></div><div class="trk a">' + [[0,22],[24,9],[35,30],[67,14],[83,17]].map(([l, w]) => '<div class="aclip" style="left:' + l + '%;width:calc(' + w + '% - 6px)">' + wave() + '</div>').join('') + '</div>';
+  h += '<div class="ph" style="left:calc(84px + (100% - 84px) * .47)"></div>';
   const g = document.getElementById('tlg'); g.innerHTML = h;
 
   const fxb = document.getElementById('fxb');
+  // 프로젝트 패널: 플러그인 목록 (찾기 됨)
+  const plist = document.getElementById('plist'), pq = document.getElementById('pq'), pcount = document.getElementById('pcount');
+  plist.innerHTML = P.map(p => '<li data-id="' + p[0] + '"' + (MAC.includes(p[0]) ? ' class="mac"' : '') + ' title="' + p[2] + '"><span class="lb" style="background:' + C[p[5]] + '"></span><span class="nm">' + p[1] + '</span><span class="ty">' + (p[4] ? 'aex' : 'fx') + '</span></li>').join('');
+  plist.addEventListener('click', e => { const li = e.target.closest('li'); if (li) demo(li.dataset.id); });
+  pq.addEventListener('input', () => {
+    const q = pq.value.trim().toLowerCase(); let n = 0;
+    plist.querySelectorAll('li').forEach(li => { const p = P.find(x => x[0] === li.dataset.id), hit = !q || (p[1] + ' ' + p[2]).toLowerCase().includes(q); li.hidden = !hit; if (hit) n++; });
+    pcount.textContent = n + '개 항목';
+  });
+  // 프로젝트 패널 탭 (프로젝트 · 작업 내역 · 도움말)
+  const proj = document.getElementById('proj');
+  function pane(k, scroll) {
+    proj.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === k));
+    proj.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.dataset.p === k));
+    if (scroll) proj.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  proj.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pane(b.dataset.p); });
+  document.querySelectorAll('[data-pane]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pane(a.dataset.pane, true); history.replaceState(null, '', '#' + a.dataset.pane); }));
+  if (location.hash === '#how' || location.hash === '#faq') pane(location.hash.slice(1), true);
+  document.getElementById('macCopy').addEventListener('click', e => {
+    const t = document.getElementById('macCmd').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { e.target.textContent = '복사했어요'; setTimeout(() => e.target.textContent = '명령 복사', 1600); }, () => {});
+  });
+  // 맥에서 들어오면 받기 버튼을 맥 설치 안내로
+  if (/Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent)) {
+    const dl = document.getElementById('get'); dl.href = '#how'; dl.querySelector('small').id = 'ver';
+    dl.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.includes('키리 허브 받기')) n.textContent = ' 맥에서 설치하기 '; });
+    dl.addEventListener('click', e => { e.preventDefault(); pane('how', true); });
+    document.querySelector('.menu .go').textContent = '맥에서 설치하기';
+  }
+  // 오디오 미터: 미리보기 재생 중에만 움직임
+  const mL = document.getElementById('mL'), mR = document.getElementById('mR');
+  function meter(on) {
+    if (!mL) return;
+    const lv = on ? () => (40 + Math.random() * 45).toFixed(0) + '%' : () => '0%';
+    mL.style.setProperty('--lv', lv()); mR.style.setProperty('--lv', lv());
+    const h = mL.getBoundingClientRect().height; mL.style.setProperty('--full', h + 'px'); mR.style.setProperty('--full', h + 'px');
+  }
   function pick(id) {
     const p = P.find(x => x[0] === id); if (!p) return;
     g.querySelectorAll('.clip').forEach(c => c.classList.toggle('sel', c.dataset.id === id));
+    plist.querySelectorAll('li').forEach(li => li.classList.toggle('sel', li.dataset.id === id));
     fxb.innerHTML = '<div class="grp"><span class="sw" style="background:' + C[p[5]] + '"></span>' + p[1] + ' <em>· 플러그인</em></div>' +
       '<div class="r"><span>하는 일</span><b class="t">' + p[2] + '</b></div>' +
       (p[3] ? '<div class="r"><span>단축키</span><b>' + p[3] + '</b></div>' : '<div class="r"><span>여는 곳</span><b>창 메뉴의 확장</b></div>') +
@@ -419,11 +543,12 @@ h1,h2,h3,p{margin:0}
   function setTab(t) {
     mon.dataset.t = t;
     mon.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
-    if (t !== 'demo') { KiriDemo.stop(); cancelAnimationFrame(raf); tcNow.textContent = '00:00:01:12'; tcEnd.textContent = '00:00:12:00'; scrub.style.removeProperty('--p'); playBtn.textContent = '▶'; }
+    if (t !== 'demo') { KiriDemo.stop(); cancelAnimationFrame(raf); meter(false); tcNow.textContent = '00:00:01:12'; tcEnd.textContent = '00:00:12:00'; scrub.style.removeProperty('--p'); playBtn.textContent = '▶'; }
   }
   function tick() {
     const t = KiriDemo.time();
     tcNow.textContent = tc(t); scrub.style.setProperty('--p', (t / KiriDemo.T * 100).toFixed(2) + '%');
+    meter(!KiriDemo.paused);
     raf = requestAnimationFrame(tick);
   }
   function demo(id) {
