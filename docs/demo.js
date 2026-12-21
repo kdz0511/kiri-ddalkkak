@@ -318,7 +318,7 @@ window.KiriDemo = (function () {
       caption('링크를 붙여넣고 가져오기. 받은 영상이 타임라인에 바로 들어가요');
     },
     paste() {
-      const p = panel('딸깍이캡처', '<div class="kr"><span class="kcard" data-k="f6"><b>붙여넣기</b><em>F6</em><small>클립보드 → 재생헤드</small></span><span class="kcard" data-k="f5"><b>프레임 복사</b><em>F5</em><small>지금 화면 → 클립보드</small></span></div>' +
+      const p = panel('딸깍이캡처', '<div class="kr"><span class="kcard" data-k="f8"><b>붙여넣기</b><em>F8</em><small>클립보드 → 재생헤드</small></span><span class="kcard" data-k="f7"><b>프레임 복사</b><em>F7</em><small>지금 화면 → 클립보드</small></span></div>' +
         '<div class="kr"><span class="km">자동 모드</span><span class="ktog"></span></div><div class="km">최근</div><div class="krecent" data-k="rc"><span></span><span></span></div>');
       const m = mon('02');
       const sc = box(m.el, 0, 0, 100, 100, 'sc'); room(sc, '#e5d6d0', '#bea69a'); person(sc, 50, 100, 30, '#3f8a7a');
@@ -327,9 +327,9 @@ window.KiriDemo = (function () {
       box(th, 0, 0, 100, 100, '', null, 'background:#e5d6d0'); box(th, 0, 74, 100, 26, '', null, 'background:#bea69a'); box(th, 38, 30, 24, 70, '', null, 'background:#3f8a7a;border-radius:40% 40% 0 0');
       toast(4, 80, '지금 프레임을 복사했어요 · 카톡에 바로 붙여넣기', 1.7, 3.6);
       const v2 = box(st, m.x, m.y + m.h + 1.5, m.w, null, 'mini', 'V2 · 붙여넣은 이미지 5초'); show(v2, 4.7, T - .5);
-      const f5 = p.q('[data-k=f5]'), f6 = p.q('[data-k=f6]'); press(f5, 1.5); press(f6, 4.4);
+      const f5 = p.q('[data-k=f7]'), f6 = p.q('[data-k=f8]'); press(f5, 1.5); press(f6, 4.4);
       cursor([[0, ...OFF], go(1.1, at(f5)), go(1.5, at(f5), 1), go(3.9, at(f6)), go(4.4, at(f6), 1), go(5.2, [40, 88]), [T, ...OFF]]);
-      caption('F5로 지금 화면을 복사, F6으로 복사한 그림을 타임라인에');
+      caption('F7로 지금 화면을 복사, F8로 복사한 그림을 타임라인에');
     },
     puppet() {
       const p = panel('딸깍이퍼펫', '<div class="kstage" data-k="sg"></div><div class="kr"><label class="km">● 움직임 녹화</label><span class="spc"></span>' + btn('자동 움직임') + btn('핀 복사') + '</div>', { sub: '캐릭터.png' });
