@@ -292,7 +292,7 @@ h1,h2,h3,p{margin:0}
       <div class="body">
         <div class="grp">키리 허브</div>
         <div class="r"><span>버전</span><b id="ver2">최신</b></div>
-        <div class="r"><span>운영체제</span><b>Windows 10 / 11 · macOS (일부)</b></div>
+        <div class="r"><span>운영체제</span><b>Windows 10 / 11</b> <span style="color:var(--mute)">· macOS 개발 중</span></div>
         <div class="r"><span>프리미어</span><b>2022 이상</b></div>
         <div class="r"><span>가격</span><b>무료</b></div>
         <div class="r"><span>패치노트</span><b class="t"><a href="https://github.com/kdz0511/kiri-ddalkkak/releases">GitHub 릴리스</a></b></div>
@@ -377,7 +377,7 @@ h1,h2,h3,p{margin:0}
 .pl li .lb{width:10px;height:10px;border-radius:2px;flex:none}
 .pl li .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl li .ty{font-size:11.5px;color:#7c7c7c;font-style:italic;font-weight:700}
-.pl li.mac .ty::before{content:"mac";font-style:normal;font-weight:600;margin-right:6px;padding:1px 5px;border-radius:4px;background:#24303f;color:#9fb6d6}
+.pl li.mac .ty::before{content:"mac 개발 중";font-style:normal;font-weight:600;margin-right:6px;padding:1px 5px;border-radius:4px;background:#24303f;color:#9fb6d6}
 .macbox{margin:2px 14px 14px;padding:11px 13px;background:#1a2230;border-radius:8px;font-size:13px;color:#b9c7dc}
 .macbox b{color:#fff}
 .macbox code{display:block;margin-top:8px;padding:8px 10px;background:#0f141c;border-radius:6px;font:12px/1.45 Consolas,Menlo,monospace;color:#d7e3f5;word-break:break-all;user-select:all}
@@ -416,13 +416,13 @@ h1,h2,h3,p{margin:0}
       <li><span class="ic">3</span><b>프리미어에서 열기</b><p>프리미어 위쪽 창 메뉴의 확장에 들어 있어요. 키리 런처 하나만 꺼내두면 나머지 패널은 거기서 바로 열 수 있어요. 키리펙트랑 키리클립보드는 단축키로도 열려요.</p></li>
     </ol>
     <div class="smart"><b>"Windows의 PC 보호" 창이 뜨면</b> 추가 정보를 누르고 실행을 누르세요. 개인이 무료로 만드는 거라 코드 서명이 없어서 처음에 한 번 떠요.</div>
-      <div class="macbox"><b>맥은 터미널에 한 줄</b>이면 돼요. 맥에서 되는 플러그인만 골라서 깔아줘요. (키리펙트·패드·쇼츠·모지·채팅·트래킹)
+      <div class="macbox"><b>맥 버전은 개발 중이에요.</b> 미리 써보고 싶으면 터미널에 아래 한 줄을 넣으면 테스트 버전이 깔려요. 아직 불안정하고, 키리펙트·패드·쇼츠·모지·채팅·트래킹만 들어 있어요.
         <code id="macCmd">bash -c "$(curl -fsSL https://raw.githubusercontent.com/kdz0511/kiri-ddalkkak/main/mac/install.sh)"</code>
         <button type="button" id="macCopy">명령 복사</button>
       </div>
     </div>
     <div class="pane faq" data-p="faq" id="faq">
-    <details><summary>맥에서도 되나요?</summary><p>일부 돼요. <b>키리펙트·키리패드·키리쇼츠·키리모지·키리채팅·키리트래킹</b>은 맥에서도 쓸 수 있고, 작업 내역 탭의 터미널 명령 한 줄로 설치해요. 단축키랑 나머지 플러그인은 차례로 넣을게요. 윈도우는 Windows 10 / 11 (64비트), 프리미어는 2022 이상.</p></details>
+    <details><summary>맥에서도 되나요?</summary><p>지금은 <b>Windows 10 / 11 (64비트)</b>만 정식으로 돼요. 맥 버전은 개발 중이고, 미리 써보고 싶으면 작업 내역 탭의 테스트 버전을 깔 수 있어요. 프리미어는 2022 이상.</p></details>
     <details><summary>업데이트는요?</summary><p>허브가 시계 옆 트레이에 있다가 새 버전이 나오면 알려줘요. 허브에서 모두 업데이트를 누르면 끝이에요. 패널 위에 뜨는 알림을 눌러도 허브가 열려요.</p></details>
     <details><summary>프리미어 켜둔 채로 설치해도 돼요?</summary><p>대부분 돼요. 프리미어를 다시 켜면 메뉴에 생겨요. 효과 파일이 들어 있는 <b>키리모자이크·키리디플리커·키리퍼펫·키리뽀샵</b>만 프리미어를 끌 때까지 허브가 기다렸다가 설치해요.</p></details>
     <details><summary>지우려면?</summary><p>허브에서 지울 플러그인의 삭제를 두 번 누르면 돼요. 허브까지 지우려면 Windows 설정의 앱 목록에서 키리 허브를 제거하세요. 그때 플러그인도 같이 지울지 물어봐요.</p></details>
@@ -513,10 +513,8 @@ h1,h2,h3,p{margin:0}
   });
   // 맥에서 들어오면 받기 버튼을 맥 설치 안내로
   if (/Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent)) {
-    const dl = document.getElementById('get'); dl.href = '#how'; dl.querySelector('small').id = 'ver';
-    dl.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.includes('키리 허브 받기')) n.textContent = ' 맥에서 설치하기 '; });
-    dl.addEventListener('click', e => { e.preventDefault(); pane('how', true); });
-    document.querySelector('.menu .go').textContent = '맥에서 설치하기';
+    // 맥 버전은 개발 중: 받기 버튼은 그대로 두고 안내만 붙임
+    const sm = document.querySelector('#get small'); if (sm) sm.after(Object.assign(document.createElement('small'), { textContent: '· 맥은 개발 중', style: 'opacity:.7' }));
   }
   // 오디오 미터: 미리보기 재생 중에만 움직임
   const mL = document.getElementById('mL'), mR = document.getElementById('mR');
