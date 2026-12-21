@@ -1,4 +1,4 @@
-/* 딸깍이 시리즈 사이트: 플러그인 미리보기
+/* 키리 시리즈 사이트: 플러그인 미리보기
  * 타임라인 클립을 누르면 위 모니터에서 그 플러그인을 쓰는 모습을 짧게 자동 재생 (반복)
  * 녹화 영상·캡처 그림 없이 전부 화면 요소(DOM)로 그리고 움직임
  * 왼쪽 = 패널(실제 패널 모양을 단순하게), 오른쪽 = 프로그램 모니터
@@ -55,7 +55,7 @@ window.KiriDemo = (function () {
     return [(r.left + r.width * (fx == null ? .5 : fx) - s.left) / s.width * 100, (r.top + r.height * (fy == null ? .5 : fy) - s.top) / s.height * 100];
   }
 
-  // 패널 (실제 딸깍이 패널처럼: 어두운 바탕, 코랄 버튼). html은 안쪽 내용
+  // 패널 (실제 키리 패널처럼: 어두운 바탕, 코랄 버튼). html은 안쪽 내용
   function panel(title, html, o) {
     o = o || {};
     if (M) o = Object.assign({}, o, { x: 3, y: 6, w: 94, h: 52 });   // 휴대폰: 위쪽 전체
@@ -133,7 +133,7 @@ window.KiriDemo = (function () {
   const btn = (t, p, id) => '<span class="kbtn' + (p ? ' p' : '') + '"' + (id ? ' data-k="' + id + '"' : '') + '>' + t + '</span>';
   const D = {
     search() {
-      const p = panel('딸깍이펙트', '<div class="ki big" data-k="q"><b>⌕</b> <span data-k="qt"></span></div>' +
+      const p = panel('키리펙트', '<div class="ki big" data-k="q"><b>⌕</b> <span data-k="qt"></span></div>' +
         '<div class="klist">' + [['V 효과', 'Black &amp; White', '흑백'], ['V 효과', 'Tint', '색조'], ['V 효과', 'Lumetri Color', 'Lumetri 색상'], ['프리셋', '흑백 + 비네팅', '내 프리셋']].map((r, i) =>
           '<div class="kl' + (i === 0 ? ' sel' : '') + '" data-k="r' + i + '"><span class="tag">' + r[0] + '</span><span class="nm">' + r[1] + '<small>' + r[2] + '</small></span></div>').join('') + '</div>' +
         '<div class="km">↵ 적용 · ↑↓ 이동 · Esc 닫기</div>', { sub: 'Ctrl+Space' });
@@ -149,7 +149,7 @@ window.KiriDemo = (function () {
     },
     pad() {
       const names = ['블러', '흑백', '확대 인', '흔들기', '쇼츠 가이드', '조정 레이어', '페이드 인', '정지 화면'];
-      const p = panel('딸깍이패드', '<div class="kgrid">' + names.map((n, i) => '<span class="kbtn tall" data-k="b' + i + '"><i style="background:' + ['#7c8cff', '#9a9aa6', '#46dba0', '#ffb072', '#e0695a', '#c3a6ff', '#5ec8f2', '#f2d45e'][i] + '"></i>' + n + '</span>').join('') + '</div>' +
+      const p = panel('키리패드', '<div class="kgrid">' + names.map((n, i) => '<span class="kbtn tall" data-k="b' + i + '"><i style="background:' + ['#7c8cff', '#9a9aa6', '#46dba0', '#ffb072', '#e0695a', '#c3a6ff', '#5ec8f2', '#f2d45e'][i] + '"></i>' + n + '</span>').join('') + '</div>' +
         '<div class="km">버튼 한 번에 효과·모션·레이어</div>');
       const b = p.q('[data-k=b4]'); press(b, 2.2);
       const m = mon('02 (세로)');
@@ -165,7 +165,7 @@ window.KiriDemo = (function () {
     },
     emote() {
       const em = ['😂', '😍', '😮', '😭', '😡', '👍', '🔥', '✨', '💦', '❓', '❗', '🎉', '😎', '🤔', '🥺', '💯'];
-      const p = panel('딸깍이모지', '<div class="ki"><b>⌕</b> 이모지 검색: 웃음, ㅋㅋ</div><div class="kemo">' + em.map((e, i) => '<span data-k="e' + i + '">' + e + '</span>').join('') + '</div>' +
+      const p = panel('키리모지', '<div class="ki"><b>⌕</b> 이모지 검색: 웃음, ㅋㅋ</div><div class="kemo">' + em.map((e, i) => '<span data-k="e' + i + '">' + e + '</span>').join('') + '</div>' +
         '<div class="kr"><span class="seg"><span>정지</span><span class="on">움직임</span></span><span class="km">크기 25%</span></div>');
       const e0 = p.q('[data-k=e0]');
       K(e0, [[0, { background: 'transparent' }], [1.5, { background: 'transparent' }], [1.6, { background: '#3a3a42' }], [2.6, { background: '#3a3a42' }], [2.8, { background: 'transparent' }]]);
@@ -178,25 +178,25 @@ window.KiriDemo = (function () {
       caption('이모지에 올려서 미리 보고, 누르면 재생헤드 자리에 바로 들어가요');
     },
     caption() {
-      const p = panel('딸깍이자막', '<div class="kc"><div class="kr"><b>자동 자막</b><span class="km">Whisper · 한국어</span></div>' +
+      const p = panel('키리자막', '<div class="kc"><div class="kr"><b>자동 자막</b><span class="km">Whisper · 한국어</span></div>' +
         '<div class="kr"><span class="seg"><span class="on">시퀀스 전체</span><span>인·아웃</span></span></div><div class="kprog" data-k="pg"></div></div>' +
         '<div class="kr">' + btn('받아쓰기 시작', 1, 'go') + '</div>' +
-        '<div class="kc klines" data-k="ln"><div>오늘 소개할 건 딸깍이자막이에요</div><div>받아쓰기부터 자막 배치까지</div><div>버튼 하나면 끝나요</div></div>');
+        '<div class="kc klines" data-k="ln"><div>오늘 소개할 건 키리자막이에요</div><div>받아쓰기부터 자막 배치까지</div><div>버튼 하나면 끝나요</div></div>');
       fill(p.q('[data-k=pg]'), 1.7, 3.2, '받아쓰는 중');
       p.qa('[data-k=ln] div').forEach((d, i) => show(d, 3.2 + i * .15, null, .15));
       press(p.q('[data-k=go]'), 1.4);
       const m = mon('인터뷰');
       const sc = box(m.el, 0, 0, 100, 100, 'sc'); room(sc, '#d8dde6', '#a9b2c0'); const pr = person(sc, 50, 100, 34, '#3f4a5e');
       K(pr.mouth, [0, .3, .6, .9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6, 6.3, 6.6, 6.9, 7.2, 7.5].map((t, i) => [t, { height: (i % 2 ? 12 : 5) + '%' }]));
-      [['오늘 소개할 건 딸깍이자막이에요', 3.5, 4.9], ['받아쓰기부터 자막 배치까지', 4.9, 6.3], ['버튼 하나면 끝나요', 6.3, T - .5]].forEach(([s, a, b]) => {
+      [['오늘 소개할 건 키리자막이에요', 3.5, 4.9], ['받아쓰기부터 자막 배치까지', 4.9, 6.3], ['버튼 하나면 끝나요', 6.3, T - .5]].forEach(([s, a, b]) => {
         const t = box(m.el, 0, 80, 100, null, 'sub', '<span>' + s + '</span>'); show(t, a, b, .12);
       });
       cursor([[0, ...OFF], go(1, at(p.q('[data-k=go]'))), go(1.4, at(p.q('[data-k=go]')), 1), go(2.4, [30, 90]), [T, ...OFF]]);
       caption('말소리를 받아써서 자막 클립으로 줄줄이 넣어줘요');
     },
     talk() {
-      const lines = [['나', '오늘 편집 끝났어?'], ['민지', '아직… 자막이 너무 많아'], ['나', '딸깍이 써봐 ㅋㅋ'], ['민지', '헐 진짜 금방 되네']];
-      const p = panel('딸깍이톡', '<div class="kr"><span class="seg"><span class="on">대본</span><span>대화</span><span>스타일</span></span></div>' +
+      const lines = [['나', '오늘 편집 끝났어?'], ['민지', '아직… 자막이 너무 많아'], ['나', '키리 써봐 ㅋㅋ'], ['민지', '헐 진짜 금방 되네']];
+      const p = panel('키리채팅', '<div class="kr"><span class="seg"><span class="on">대본</span><span>대화</span><span>스타일</span></span></div>' +
         '<div class="kc kscript">' + lines.map(l => '<div><b>' + l[0] + ':</b> ' + l[1] + '</div>').join('') + '</div>' +
         '<div class="kr">' + btn('타임라인에 넣기', 1, 'go') + '</div>');
       const m = mon('02 (쇼츠)');
@@ -213,7 +213,7 @@ window.KiriDemo = (function () {
       caption('"이름: 할 말" 대본만 쓰면 메신저 대화 화면 영상이 돼요');
     },
     track() {
-      const p = panel('딸깍이트래킹', '<div class="kc"><div class="km">모니터에서 따라갈 곳을 한 번 누르세요</div><div class="kr"><span class="seg"><span class="on">위치</span><span>위치+크기</span></span></div></div>' +
+      const p = panel('키리트래킹', '<div class="kc"><div class="km">모니터에서 따라갈 곳을 한 번 누르세요</div><div class="kr"><span class="seg"><span class="on">위치</span><span>위치+크기</span></span></div></div>' +
         '<div class="kr">' + btn('따라가기 실행', 1, 'go') + btn('고정 실행') + '</div><div class="kprog" data-k="pg"></div>' +
         '<div class="km">위 트랙의 스티커·자막이 같이 따라가요</div>');
       const m = mon('01');
@@ -231,7 +231,7 @@ window.KiriDemo = (function () {
       caption('따라갈 곳을 한 번 누르면, 위에 올린 스티커가 계속 따라가요');
     },
     cut() {
-      const p = panel('딸깍이컷', '<div class="kc"><div class="kr"><b>무음 자르기</b><span class="km">소리 크기 기준</span></div>' +
+      const p = panel('키리컷', '<div class="kc"><div class="kr"><b>무음 자르기</b><span class="km">소리 크기 기준</span></div>' +
         '<div class="kr"><span class="seg"><span class="on">소리 크기</span><span>사람 말 (Whisper)</span></span></div><div class="kprog" data-k="pg"></div></div>' +
         '<div class="kr">' + btn('무음 찾기', 1, 'go') + '</div><div class="kc"><div class="kr"><b>방송 하이라이트</b><span class="km">채팅이 터진 곳</span></div></div>');
       const m = mon('시퀀스 01'); m.el.classList.add('tlm');
@@ -252,7 +252,7 @@ window.KiriDemo = (function () {
       caption('말 없는 구간을 찾아서 잘라내고 앞뒤를 붙여줘요');
     },
     shorts() {
-      const p = panel('딸깍이쇼츠', '<div class="kc"><div class="kr"><span class="km">대상</span><span class="seg"><span class="on">얼굴 자동</span><span>직접 지정</span></span></div>' +
+      const p = panel('키리쇼츠', '<div class="kc"><div class="kr"><span class="km">대상</span><span class="seg"><span class="on">얼굴 자동</span><span>직접 지정</span></span></div>' +
         '<div class="kr"><span class="km">반응</span><span class="seg"><span>느긋</span><span class="on">보통</span><span>빠름</span></span></div><div class="kprog" data-k="pg"></div></div>' +
         '<div class="kr">' + btn('분석', 0, 'an') + btn('쇼츠 시퀀스 만들기', 1, 'go') + '</div>');
       const m = mon('02');
@@ -268,7 +268,7 @@ window.KiriDemo = (function () {
       caption('가로 영상을 쇼츠 세로로. 화면 속 사람을 따라 잘라줘요');
     },
     faceblur() {
-      const p = panel('딸깍이모자이크', '<div class="kc"><div class="kr"><span class="tagb">★ 주인공 박스</span><span class="km">+ 수동 마스크</span></div><div class="kprog" data-k="pg"></div></div>' +
+      const p = panel('키리모자이크', '<div class="kc"><div class="kr"><span class="tagb">★ 주인공 박스</span><span class="km">+ 수동 마스크</span></div><div class="kprog" data-k="pg"></div></div>' +
         '<div class="kr">' + btn('얼굴 분석 시작', 1, 'go') + '</div><div class="kr"><span class="km">스타일</span><span class="seg"><span class="on">모자이크</span><span>블러</span></span></div>');
       const m = mon('04');
       const sc = box(m.el, 0, 0, 100, 100, 'sc'); room(sc, '#dfe6ea', '#aeb9c0');
@@ -284,7 +284,7 @@ window.KiriDemo = (function () {
       caption('얼굴을 찾아서 모자이크. 주인공 박스를 그리면 그 사람만 빼줘요');
     },
     deflicker() {
-      const p = panel('딸깍이깜빡이', '<div class="kc"><div class="km">선택한 클립 불러오기 · 05 깜빡임.mp4</div><div class="kwave" data-k="wv">' + Array.from({ length: 40 }, (_, i) => '<i style="height:' + (20 + Math.abs(Math.sin(i * 1.7)) * 70) + '%"></i>').join('') + '</div></div>' +
+      const p = panel('키리디플리커', '<div class="kc"><div class="km">선택한 클립 불러오기 · 05 깜빡임.mp4</div><div class="kwave" data-k="wv">' + Array.from({ length: 40 }, (_, i) => '<i style="height:' + (20 + Math.abs(Math.sin(i * 1.7)) * 70) + '%"></i>').join('') + '</div></div>' +
         '<div class="kr">' + btn('깜빡임 분석', 1, 'go') + '</div><div class="km" data-k="res">60Hz 조명 깜빡임 · 줄무늬 찾음</div>');
       show(p.q('[data-k=res]'), 2.8);
       K(p.q('[data-k=wv]'), [[0, { opacity: .35 }], [1.6, { opacity: .35 }], [2.6, { opacity: 1 }]]);
@@ -300,7 +300,7 @@ window.KiriDemo = (function () {
       caption('형광등·LED 깜빡임과 줄무늬를 분석해서 효과로 눌러줘요');
     },
     grab() {
-      const p = panel('딸깍이링크', '<div class="kr"><span class="ki" data-k="url" style="flex:1"></span>' + btn('가져오기', 1, 'go') + '</div>' +
+      const p = panel('키링크', '<div class="kr"><span class="ki" data-k="url" style="flex:1"></span>' + btn('가져오기', 1, 'go') + '</div>' +
         '<div class="kr"><span class="seg"><span>4K</span><span class="on">FHD</span><span>HD</span></span><span class="km">재생헤드에 넣기</span></div>' +
         '<div class="kc"><div class="km">고양이 브이로그 · 03:12</div><div class="kprog" data-k="pg"></div></div>');
       typed(p.q('[data-k=url]'), 'youtube.com/watch?v=kiri', .4, .04);
@@ -318,7 +318,7 @@ window.KiriDemo = (function () {
       caption('링크를 붙여넣고 가져오기. 받은 영상이 타임라인에 바로 들어가요');
     },
     paste() {
-      const p = panel('딸깍이캡처', '<div class="kr"><span class="kcard" data-k="f8"><b>붙여넣기</b><em>F8</em><small>클립보드 → 재생헤드</small></span><span class="kcard" data-k="f7"><b>프레임 복사</b><em>F7</em><small>지금 화면 → 클립보드</small></span></div>' +
+      const p = panel('키리클립보드', '<div class="kr"><span class="kcard" data-k="f8"><b>붙여넣기</b><em>F8</em><small>클립보드 → 재생헤드</small></span><span class="kcard" data-k="f7"><b>프레임 복사</b><em>F7</em><small>지금 화면 → 클립보드</small></span></div>' +
         '<div class="kr"><span class="km">자동 모드</span><span class="ktog"></span></div><div class="km">최근</div><div class="krecent" data-k="rc"><span></span><span></span></div>');
       const m = mon('02');
       const sc = box(m.el, 0, 0, 100, 100, 'sc'); room(sc, '#e5d6d0', '#bea69a'); person(sc, 50, 100, 30, '#3f8a7a');
@@ -332,7 +332,7 @@ window.KiriDemo = (function () {
       caption('F7로 지금 화면을 복사, F8로 복사한 그림을 타임라인에');
     },
     puppet() {
-      const p = panel('딸깍이퍼펫', '<div class="kstage" data-k="sg"></div><div class="kr"><label class="km">● 움직임 녹화</label><span class="spc"></span>' + btn('자동 움직임') + btn('핀 복사') + '</div>', { sub: '캐릭터.png' });
+      const p = panel('키리퍼펫', '<div class="kstage" data-k="sg"></div><div class="kr"><label class="km">● 움직임 녹화</label><span class="spc"></span>' + btn('자동 움직임') + btn('핀 복사') + '</div>', { sub: '캐릭터.png' });
       const sg = p.q('[data-k=sg]');
       const doll = (host, s) => {
         const d = box(host, 50 - 15 * s, null, 30 * s, null, 'doll', null, 'aspect-ratio:3/5;bottom:8%');
@@ -354,7 +354,7 @@ window.KiriDemo = (function () {
       caption('그림에 핀을 찍고 끌면 그 부분이 움직여요 (베타)');
     },
     voice() {
-      const p = panel('딸깍이보이스', '<div class="kc"><div class="kr"><b>고른 오디오 클립</b><span class="km">인터뷰_원본.wav</span></div></div>' +
+      const p = panel('키리오디오', '<div class="kc"><div class="kr"><b>고른 오디오 클립</b><span class="km">인터뷰_원본.wav</span></div></div>' +
         '<div class="kr"><span class="seg"><span class="on">소음 제거</span><span>목소리만</span><span>배경음만</span><span>BGM 검사</span></span></div>' +
         '<div class="kprog" data-k="pg"></div><div class="kr">' + btn('시작', 1, 'go') + '</div>');
       const m = mon('오디오 A1'); m.el.classList.add('tlm');
@@ -372,7 +372,7 @@ window.KiriDemo = (function () {
       caption('잡음만 지우거나, 목소리·배경음을 나누거나, BGM 저작권까지 확인해요');
     },
     glam() {
-      const p = panel('딸깍이뽀샵', '<div class="kc">' + [['얼굴 갸름', 'a'], ['눈 크게', 'b'], ['피부 보정', 'c']].map(r => '<div class="kr"><span class="km kw">' + r[0] + '</span><span class="sl" data-k="' + r[1] + '"><i></i></span></div>').join('') + '</div>' +
+      const p = panel('키리뽀샵', '<div class="kc">' + [['얼굴 갸름', 'a'], ['눈 크게', 'b'], ['피부 보정', 'c']].map(r => '<div class="kr"><span class="km kw">' + r[0] + '</span><span class="sl" data-k="' + r[1] + '"><i></i></span></div>').join('') + '</div>' +
         '<div class="kr"><span class="seg"><span class="on">자연스럽게</span><span>또렷하게</span></span></div><div class="kr">' + btn('얼굴 분석 시작', 1, 'go') + '</div>');
       [['a', 1.5, 3.2, 45], ['b', 3.2, 4.6, 35], ['c', 4.6, 5.8, 55]].forEach(([k, t0, t1, v]) => K(p.q('[data-k=' + k + '] i'), [[0, { width: '0%' }], [t0, { width: '0%' }], [t1, { width: v + '%' }], [T - .5, { width: v + '%' }], [T, { width: '0%' }]]));
       const m = mon('셀카');
