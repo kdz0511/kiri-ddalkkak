@@ -267,6 +267,35 @@ window.KiriDemo = (function () {
       m.chip('9:16 · 얼굴을 따라가요', 3.5, T - .5, true);
       caption('가로 영상을 쇼츠 세로로. 화면 속 사람을 따라 잘라줘요');
     },
+    layout() {
+      const lays = ['고르게', '왼쪽 크게', '위 크게'].map((t, i) => '<span' + (i === 1 ? ' data-k="big"' : '') + '>' + t + '</span>').join('');
+      const p = panel('키리레이아웃', '<div class="kc"><div class="km">클립 3개 골랐어요 · 1920×1080</div><div class="kr"><span class="seg">' + lays + '</span></div></div>' +
+        '<div class="kr">' + btn('자동 균등 배치', 1, 'go') + '</div><div class="kr"><span class="km">모서리</span><span class="seg"><span>0</span><span data-k="rad">24</span></span></div>');
+      const m = mon('합방');
+      box(m.el, 0, 0, 100, 100, '', null, 'background:#000');
+      const cams = [['#e6dccd', '#bfae94', '#7a5fb0'], ['#dfe6ea', '#aeb9c0', '#e0695a'], ['#e9e4d8', '#c3b8a0', '#4f7f8f']];
+      // 칸: 처음엔 셋 다 전체 화면(맨 위만 보임) → 왼쪽 크게 → 경계 끌기
+      const A = [[0, 0, 100, 100], [0, 0, 100, 100], [0, 0, 100, 100]];
+      const B = [[1.5, 2.5, 60, 95], [63, 2.5, 35.5, 46], [63, 51.5, 35.5, 46]];
+      const C = [[1.5, 2.5, 52, 95], [55, 2.5, 43.5, 46], [55, 51.5, 43.5, 46]];
+      const css = r => ({ left: r[0] + '%', top: r[1] + '%', width: r[2] + '%', height: r[3] + '%' });
+      cams.forEach((c, i) => {
+        const v = box(m.el, 0, 0, 100, 100, 'sc', null, 'overflow:hidden;z-index:' + (3 - i));
+        const sc = box(v, -10, 0, 120, 100, ''); room(sc, c[0], c[1]); person(sc, 50, 100, 26, c[2]);
+        K(v, [[0, Object.assign(css(A[i]), { borderRadius: '0cqw' })], [2.1, css(A[i])], [2.7, Object.assign(css(B[i]), { easing: 'cubic-bezier(.3,0,.2,1)' })],
+              [3.6, { borderRadius: '0cqw' }], [3.9, { borderRadius: '1.4cqw' }], [5, css(B[i])], [5.8, Object.assign(css(C[i]), { easing: 'ease-in-out' })], [T - .4, css(C[i])], [T, Object.assign(css(A[i]), { borderRadius: '0cqw' })]]);
+      });
+      const edge = box(m.el, 61.5, 40, .8, 20, '', null, 'background:#fff;border-radius:1cqw;z-index:5');
+      K(edge, [[0, { opacity: 0, left: '62%' }], [4.4, { opacity: 0 }], [4.6, { opacity: 1, left: '62%' }], [5, { left: '62%' }], [5.8, { left: '54%', easing: 'ease-in-out' }], [T - .5, { opacity: 1 }], [T - .3, { opacity: 0 }]]);
+      const big = p.q('[data-k=big]'), g = p.q('[data-k=go]'), rad = p.q('[data-k=rad]');
+      K(big, [[0, { background: 'transparent' }], [1, { background: 'transparent' }], [1.05, { background: '#e0695a', color: '#fff' }]]);
+      K(rad, [[0, { background: 'transparent' }], [3.5, { background: 'transparent' }], [3.55, { background: '#e0695a', color: '#fff' }]]);
+      press(g, 2);
+      const e0 = [m.x + m.w * .62, m.y + m.h * .5], e1 = [m.x + m.w * .54, m.y + m.h * .5];
+      cursor([[0, ...OFF], go(.8, at(big)), go(1, at(big), 1), go(1.7, at(g)), go(2, at(g), 1), go(3.2, at(rad)), go(3.5, at(rad), 1), go(4.7, e0), go(5, e0, 1), go(5.8, e1), [T, ...OFF]]);
+      m.chip('경계를 끌면 칸 크기가 바뀌어요', 5, T - .5, true);
+      caption('합방 화면을 칸에 나눠 넣고, 모서리·구분선까지. 경계를 끌어서 크기 조절');
+    },
     faceblur() {
       const p = panel('키리모자이크', '<div class="kc"><div class="kr"><span class="tagb">★ 주인공 박스</span><span class="km">+ 수동 마스크</span></div><div class="kprog" data-k="pg"></div></div>' +
         '<div class="kr">' + btn('얼굴 분석 시작', 1, 'go') + '</div><div class="kr"><span class="km">스타일</span><span class="seg"><span class="on">모자이크</span><span>블러</span></span></div>');
